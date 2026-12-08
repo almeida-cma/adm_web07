@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💻 Laboratórios Práticos • Tema 07 — Análise e Métricas de Conteúdo</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+  background:linear-gradient(135deg,#0b1220 0%,#3b0764 55%,#7c2d12 100%);
+  min-height:100vh;padding:24px 16px 80px;color:#1e293b;}
+.container{max-width:1100px;margin:0 auto;}
+.header{text-align:center;margin-bottom:24px;padding:32px 20px;background:#fff;
+  border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,.45);}
+.header h1{font-size:1.8rem;color:#0f172a;margin-bottom:8px;}
+.header h1 span{color:#7c3aed;}
+.header p{color:#64748b;font-size:.94rem;max-width:780px;margin:0 auto;line-height:1.55;}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px;}
+.badges span{background:#7c3aed;color:#fff;padding:4px 14px;border-radius:30px;
+  font-weight:700;font-size:.72rem;letter-spacing:.5px;}
+.badges span.roxo{background:#a855f7;}
+.badges span.verde{background:#10b981;}
+.badges span.laranja{background:#ea580c;}
+.badges span.rosa{background:#ec4899;}
+.filtros{display:flex;gap:6px;overflow-x:auto;padding:8px 4px;margin-bottom:20px;
+  background:#fff;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.1);}
+.filtro-btn{background:#f8fafc;color:#64748b;border:1px solid #cbd5e1;
+  padding:8px 16px;border-radius:30px;font-size:.78rem;font-weight:700;
+  cursor:pointer;white-space:nowrap;transition:.2s;font-family:inherit;}
+.filtro-btn:hover{color:#7c3aed;border-color:#7c3aed;}
+.filtro-btn.active{background:#7c3aed;color:#fff;border-color:#7c3aed;}
+.lab{background:#fff;border-radius:20px;padding:28px;margin-bottom:24px;
+  box-shadow:0 10px 30px rgba(0,0,0,.15);scroll-margin-top:20px;}
+.lab-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;
+  padding-bottom:14px;border-bottom:2px solid #f1f5f9;}
+.lab-num{background:#7c3aed;color:#fff;padding:4px 12px;border-radius:8px;
+  font-size:.72rem;font-weight:900;letter-spacing:.5px;}
+.lab-num.roxo{background:#a855f7;}
+.lab-num.verde{background:#10b981;}
+.lab-num.laranja{background:#ea580c;}
+.lab-num.rosa{background:#ec4899;}
+.lab-head h2{font-size:1.28rem;color:#0f172a;flex:1;min-width:220px;}
+.lab-head .categoria{font-size:.68rem;background:#f5f3ff;color:#7c3aed;
+  padding:3px 10px;border-radius:20px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;}
+.lab p.desc{color:#64748b;font-size:.9rem;line-height:1.6;margin-bottom:14px;}
+.lab-actions{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+.lab-actions button{background:#f8fafc;border:1px solid #cbd5e1;color:#475569;
+  padding:6px 14px;border-radius:6px;font-size:.75rem;font-weight:700;
+  cursor:pointer;font-family:inherit;transition:.2s;}
+.lab-actions button:hover{background:#7c3aed;color:#fff;border-color:#7c3aed;}
+.code-box{background:#0f172a;border-radius:12px;padding:16px 18px;margin-bottom:14px;
+  overflow-x:auto;max-height:460px;overflow-y:auto;display:none;}
+.code-box.show{display:block;}
+.code-box pre{color:#e2e8f0;font-family:'Courier New',monospace;font-size:.76rem;
+  line-height:1.55;white-space:pre;margin:0;}
+.code-box::-webkit-scrollbar{width:8px;height:8px;}
+.code-box::-webkit-scrollbar-thumb{background:#334155;border-radius:4px;}
+.preview-frame{background:#f8fafc;border:2px dashed #cbd5e1;border-radius:12px;
+  padding:8px;margin-bottom:14px;overflow:hidden;display:none;}
+.preview-frame.show{display:block;}
+.preview-frame iframe{width:100%;min-height:520px;border:none;border-radius:8px;background:#fff;}
+.conceitos{background:#f5f3ff;border-left:5px solid #7c3aed;border-radius:10px;
+  padding:14px 18px;font-size:.86rem;color:#334155;line-height:1.7;}
+.conceitos h4{font-size:.78rem;color:#6b21a8;text-transform:uppercase;
+  letter-spacing:.5px;margin-bottom:8px;font-weight:900;}
+.conceitos ul{padding-left:20px;margin-bottom:8px;}
+.conceitos li{margin-bottom:4px;}
+.conceitos .observar{background:#fff;border-radius:8px;padding:10px 14px;margin-top:10px;
+  border-left:3px solid #10b981;}
+.conceitos .observar h5{font-size:.74rem;color:#15803d;text-transform:uppercase;
+  letter-spacing:.5px;margin-bottom:6px;font-weight:900;}
+.projeto-card{background:linear-gradient(135deg,#7c3aed,#ea580c);color:#fff;
+  border-radius:20px;padding:28px;margin-bottom:24px;box-shadow:0 10px 30px rgba(124,58,237,.4);}
+.projeto-card h2{font-size:1.3rem;margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+.projeto-card p{font-size:.9rem;line-height:1.6;margin-bottom:16px;color:#f3e8ff;}
+.projeto-card .botoes{display:flex;gap:10px;flex-wrap:wrap;}
+.projeto-card .botoes a{display:inline-flex;align-items:center;gap:8px;
+  background:#fff;color:#7c3aed;padding:10px 20px;border-radius:30px;
+  text-decoration:none;font-weight:800;font-size:.86rem;transition:.2s;}
+.projeto-card .botoes a:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.3);}
+.projeto-card .botoes a.sec{background:rgba(255,255,255,.2);color:#fff;
+  border:1px solid rgba(255,255,255,.4);}
+.projeto-card .botoes a.sec:hover{background:rgba(255,255,255,.3);}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);
+  background:#16a34a;color:#fff;padding:12px 24px;border-radius:30px;font-weight:800;
+  font-size:.88rem;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .3s;z-index:999;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+code{background:#e2e8f0;color:#6b21a8;padding:2px 6px;border-radius:4px;font-family:'Courier New',monospace;font-size:.88em;font-weight:bold;}
+@media (max-width:720px){
+  .lab{padding:18px 14px;}
+  .lab-head h2{font-size:1.1rem;}
+  .code-box{max-height:400px;}
+  .preview-frame iframe{min-height:560px;}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="header">
+    <h1>💻 Laboratórios Práticos <span>• Tema 07</span></h1>
+    <p>Análise e Métricas de Conteúdo — 8 laboratórios interativos, um por pilar da apostila: calculadora SMART, painel de KPIs, funil de conversão, simulador de A/B testing, calculadora de ROI, gerador de relatório mensal, análise de tráfego e workspace de tendências. Cada lab traz Preview, Ver Código, Copiar, OneCompiler e Baixar.</p>
+    <div class="badges">
+      <span>🎯 SMART</span>
+      <span class="roxo">📈 Métricas</span>
+      <span>🔬 Funil</span>
+      <span class="laranja">💰 ROI</span>
+      <span class="rosa">🚀 Tendências</span>
+    </div>
+  </header>
+
+  <nav class="filtros">
+    <button type="button" class="filtro-btn active" data-filtro="todos">🌟 Todos os 8</button>
+    <button type="button" class="filtro-btn" data-filtro="smart">🎯 SMART</button>
+    <button type="button" class="filtro-btn" data-filtro="metricas">📈 Métricas</button>
+    <button type="button" class="filtro-btn" data-filtro="funil">🔬 Funil</button>
+    <button type="button" class="filtro-btn" data-filtro="roi">💰 ROI</button>
+    <button type="button" class="filtro-btn" data-filtro="tendencias">🚀 Tendências</button>
+  </nav>
+
+  <main id="labs-container">
+
+    <!-- LAB 01 — CALCULADORA SMART -->
+    <article class="lab" id="lab01" data-categoria="smart">
+      <div class="lab-head">
+        <span class="lab-num roxo">LAB 01</span>
+        <h2>Calculadora de objetivos SMART</h2>
+        <span class="categoria">Objetivos e Metas</span>
+      </div>
+      <p class="desc">Ajuda a transformar objetivos vagos em metas SMART (específicas, mensuráveis, alcançáveis, relevantes, temporais). O avaliador das 5 letras mostra o que falta em cada critério.</p>
+      <div class="lab-actions">
+        <button type="button" onclick="togglePreview('lab01')">🧪 Preview</button>
+        <button type="button" onclick="mostrarCodigo('lab01')">📄 Ver Código</button>
+        <button type="button" onclick="copiarLab('lab01')">📋 Copiar</button>
+        <button type="button" onclick="abrirOneCompiler('lab01')">▶️ OneCompiler</button>
+        <button type="button" onclick="baixarLab('lab01')">⬇️ Baixar</button>
+      </div>
+      <div class="code-box" id="code-lab01">
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Calculadora de objetivos SMART&lt;/title&gt;
+  &lt;style&gt;
+body{font-family:Segoe UI,sans-serif;padding:20px;background:#f8fafc;color:#0f172a;max-width:740px;margin:0 auto}h2{font-size:1.1rem;color:#7c3aed;margin-bottom:14px}label{display:block;font-size:.82rem;font-weight:700;margin-top:10px;margin-bottom:4px;color:#1e293b}input,select,textarea{width:100%;padding:8px 12px;border:1px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:.85rem}.check{display:flex;gap:8px;align-items:flex-start;margin:8px 0;padding:10px 12px;background:#fff;border:1px solid #cbd5e1;border-radius:6px;font-size:.82rem;color:#334155;cursor:pointer}.check:hover{border-color:#7c3aed}.check input{margin-top:4px;width:auto}.check strong{color:#0f172a;display:inline}.resultado{background:#0f172a;border-radius:10px;padding:16px;margin-top:14px;color:#e2e8f0;font-size:.85rem;line-height:1.7}.resultado .nota{font-size:1.9rem;font-weight:900;color:#a855f7;display:block;margin-bottom:4px}.resultado strong{color:#fff}.resultado ul{padding-left:20px;margin-top:8px}.resultado .falta{color:#fca5a5}.resultado .ok{color:#6ee7b7}button.mostrar{background:#7c3aed;color:#fff;border:none;padding:10px 20px;border-radius:6px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.85rem;margin-top:12px}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;📌 Calculadora de objetivos SMART&lt;/h2&gt;
+&lt;label&gt;Objetivo (texto livre):&lt;/label&gt;&lt;input id="inObjetivo" value="Aumentar o tráfego orgânico do blog"&gt;
+&lt;label&gt;Número-alvo (mensurável):&lt;/label&gt;&lt;input id="inNumero" type="number" value="20" placeholder="Ex: 20"&gt;
+&lt;label&gt;Unidade:&lt;/label&gt;&lt;select id="inUnidade"&gt;&lt;option&gt;%&lt;/option&gt;&lt;option&gt;unidades&lt;/option&gt;&lt;option&gt;R$&lt;/option&gt;&lt;option&gt;leads&lt;/option&gt;&lt;option&gt;visitas&lt;/option&gt;&lt;/select&gt;
+&lt;label&gt;Prazo:&lt;/label&gt;&lt;input id="inPrazo" value="6 meses"&gt;
+&lt;label&gt;Métrica de acompanhamento:&lt;/label&gt;&lt;input id="inMetrica" value="Sessões no Google Analytics"&gt;
+&lt;div class="check"&gt;&lt;input type="checkbox" id="ckEsp" checked&gt;&lt;label for="ckEsp" style="margin:0;font-weight:400"&gt;&lt;strong&gt;S — Específico:&lt;/strong&gt; clareza sobre o que será feito&lt;/label&gt;&lt;/div&gt;
+&lt;div class="check"&gt;&lt;input type="checkbox" id="ckMen" checked&gt;&lt;label for="ckMen" style="margin:0;font-weight:400"&gt;&lt;strong&gt;M — Mensurável:&lt;/strong&gt; número e unidade definidos&lt;/label&gt;&lt;/div&gt;
+&lt;div class="check"&gt;&lt;input type="checkbox" id="ckAca"&gt;&lt;label for="ckAca" style="margin:0;font-weight:400"&gt;&lt;strong&gt;A — Alcançável:&lt;/strong&gt; compatível com recursos e histórico&lt;/label&gt;&lt;/div&gt;
+&lt;div class="check"&gt;&lt;input type="checkbox" id="ckRel" checked&gt;&lt;label for="ckRel" style="margin:0;font-weight:400"&gt;&lt;strong&gt;R — Relevante:&lt;/strong&gt; alinhado ao objetivo do negócio&lt;/label&gt;&lt;/div&gt;
+&lt;div class="check"&gt;&lt;input type="checkbox" id="ckTem" checked&gt;&lt;label for="ckTem" style="margin:0;font-weight:400"&gt;&lt;strong&gt;T — Temporal:&lt;/strong&gt; com prazo definido&lt;/label&gt;&lt;/div&gt;
+&lt;button type="button" class="mostrar" onclick="avaliar()"&gt;Avaliar objetivo&lt;/button&gt;
+&lt;div class="resultado" id="resultado"&gt;&lt;span class="nota"&gt;—&lt;/span&gt;Preencha os campos e clique em avaliar.&lt;/div&gt;
+&lt;script&gt;
+function avaliar(){var esp=document.getElementById("ckEsp").checked;var men=document.getElementById("ckMen").checked;var aca=document.getElementById("ckAca").checked;var rel=document.getElementById("ckRel").checked;var tem=document.getElementById("ckTem").checked;var obj=document.getElementById("inObjetivo").value;var num=document.getElementById("inNumero").value;var uni=document.getElementById("inUnidade").value;var prazo=document.getElementById("inPrazo").value;var met=document.getElementById("inMetrica").value;var total=0;if(esp)total++;if(men)total++;if(aca)total++;if(rel)total++;if(tem)total++;var nota=(total/5*100).toFixed(0);var txt="&lt;span class=\"nota\"&gt;"+nota+"%&lt;/span&gt;&lt;strong&gt;Objetivo final:&lt;/strong&gt; "+obj+" em "+num+uni+" em até "+prazo+", medido por "+met+".&lt;br&gt;&lt;strong&gt;Critérios:&lt;/strong&gt;&lt;ul&gt;";if(!esp)txt+="&lt;li class=\"falta\"&gt;⚠️ Deixe o objetivo mais específico (evite frases genéricas).&lt;/li&gt;";else txt+="&lt;li class=\"ok\"&gt;✅ Específico&lt;/li&gt;";if(!men||!num)txt+="&lt;li class=\"falta\"&gt;⚠️ Defina número e unidade mensurável.&lt;/li&gt;";else txt+="&lt;li class=\"ok\"&gt;✅ Mensurável: "+num+uni+"&lt;/li&gt;";if(!aca)txt+="&lt;li class=\"falta\"&gt;⚠️ Verifique se a meta é alcançável com o histórico atual.&lt;/li&gt;";else txt+="&lt;li class=\"ok\"&gt;✅ Alcançável&lt;/li&gt;";if(!rel)txt+="&lt;li class=\"falta\"&gt;⚠️ Conecte o objetivo ao negócio da empresa.&lt;/li&gt;";else txt+="&lt;li class=\"ok\"&gt;✅ Relevante&lt;/li&gt;";if(!tem||!prazo)txt+="&lt;li class=\"falta\"&gt;⚠️ Defina o prazo final.&lt;/li&gt;";else txt+="&lt;li class=\"ok\"&gt;✅ Temporal: "+prazo+"&lt;/li&gt;";txt+="&lt;/ul&gt;";document.getElementById("resultado").innerHTML=txt;}avaliar();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      </div>
+      <div class="preview-frame" id="frame-lab01"><iframe title="Preview LAB 01"></iframe></div>
+      <div class="conceitos">
+        <h4>📘 Conceitos Demonstrados</h4>
+        <ul>
+          <li>A apostila exige que metas sigam o critério <strong>SMART</strong>: específicas, mensuráveis, alcançáveis, relevantes e temporais.</li>
+          <li>Metas vagas ("melhorar conteúdo") não podem ser avaliadas — por isso o exercício força número e prazo.</li>
+          <li>Objetivos SMART se conectam a metas intermediárias (tráfego, engajamento, conversão) do funil.</li>
+        </ul>
+        <div class="observar">
+          <h5>🔍 O que Observar no Preview</h5>
+          <ul>
+            <li>Comece com o objetivo padrão e clique em "Avaliar": mostra 80% (falta Alcançável).</li>
+            <li>Marque todos os critérios e veja a nota ir para 100%.</li>
+            <li>Mude o número-alvo para 200% e reflita: isso é alcançável? O checkbox A é sua responsabilidade.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- LAB 02 — PAINEL DE KPIs -->
+    <article class="lab" id="lab02" data-categoria="metricas">
+      <div class="lab-head">
+        <span class="lab-num">LAB 02</span>
+        <h2>Painel de KPIs interativo</h2>
+        <span class="categoria">Métricas</span>
+      </div>
+      <p class="desc">Dashboard completo com KPIs essenciais (CTR, taxa de rejeição, tempo na página, conversão, retenção) e três meses comparáveis, com destaque de tendência.</p>
+      <div class="lab-actions">
+        <button type="button" onclick="togglePreview('lab02')">🧪 Preview</button>
+        <button type="button" onclick="mostrarCodigo('lab02')">📄 Ver Código</button>
+        <button type="button" onclick="copiarLab('lab02')">📋 Copiar</button>
+        <button type="button" onclick="abrirOneCompiler('lab02')">▶️ OneCompiler</button>
+        <button type="button" onclick="baixarLab('lab02')">⬇️ Baixar</button>
+      </div>
+      <div class="code-box" id="code-lab02">
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Painel de KPIs interativo&lt;/title&gt;
+  &lt;style&gt;
+body{font-family:Segoe UI,sans-serif;padding:20px;background:#f8fafc;color:#0f172a;max-width:820px;margin:0 auto}h2{font-size:1.1rem;color:#7c3aed;margin-bottom:14px}.botoes{display:flex;gap:6px;margin-bottom:14px}.mes{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;padding:7px 16px;border-radius:20px;font-size:.8rem;font-weight:700;cursor:pointer;transition:.2s;font-family:inherit}.mes:hover{border-color:#7c3aed;color:#7c3aed}.mes.ativo{background:#7c3aed;color:#fff;border-color:#7c3aed}.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:14px}.kpi{background:#fff;border:2px solid #cbd5e1;border-radius:10px;padding:16px;text-align:center;position:relative;transition:.2s}.kpi:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(124,58,237,.15)}.kpi .ico{font-size:1.5rem;margin-bottom:4px;display:block}.kpi .valor{font-size:1.65rem;font-weight:900;color:#6b21a8;margin-bottom:2px}.kpi .nome{font-size:.72rem;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:.3px}.kpi .trend{font-size:.72rem;font-weight:700;margin-top:6px}.trend.sobe{color:#059669}.trend.desce{color:#dc2626}.info{background:#f5f3ff;border-left:4px solid #7c3aed;border-radius:6px;padding:12px 16px;font-size:.82rem;color:#5b21b6;line-height:1.6}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;📈 Painel de KPIs de conteúdo&lt;/h2&gt;
+&lt;div class="botoes"&gt;&lt;button type="button" class="mes ativo" data-m="jan"&gt;Janeiro&lt;/button&gt;&lt;button type="button" class="mes" data-m="fev"&gt;Fevereiro&lt;/button&gt;&lt;button type="button" class="mes" data-m="mar"&gt;Março&lt;/button&gt;&lt;/div&gt;
+&lt;div class="grade"&gt;
+  &lt;div class="kpi"&gt;&lt;span class="ico"&gt;🎯&lt;/span&gt;&lt;div class="valor" id="kCTR"&gt;—&lt;/div&gt;&lt;div class="nome"&gt;CTR&lt;/div&gt;&lt;div class="trend" id="tCTR"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="kpi"&gt;&lt;span class="ico"&gt;💔&lt;/span&gt;&lt;div class="valor" id="kRej"&gt;—&lt;/div&gt;&lt;div class="nome"&gt;Rejeição&lt;/div&gt;&lt;div class="trend" id="tRej"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="kpi"&gt;&lt;span class="ico"&gt;⏱️&lt;/span&gt;&lt;div class="valor" id="kTempo"&gt;—&lt;/div&gt;&lt;div class="nome"&gt;Tempo&lt;/div&gt;&lt;div class="trend" id="tTempo"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="kpi"&gt;&lt;span class="ico"&gt;💬&lt;/span&gt;&lt;div class="valor" id="kConv"&gt;—&lt;/div&gt;&lt;div class="nome"&gt;Conversão&lt;/div&gt;&lt;div class="trend" id="tConv"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="kpi"&gt;&lt;span class="ico"&gt;🔁&lt;/span&gt;&lt;div class="valor" id="kRet"&gt;—&lt;/div&gt;&lt;div class="nome"&gt;Retenção&lt;/div&gt;&lt;div class="trend" id="tRet"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="kpi"&gt;&lt;span class="ico"&gt;👁️&lt;/span&gt;&lt;div class="valor" id="kVis"&gt;—&lt;/div&gt;&lt;div class="nome"&gt;Visualizações&lt;/div&gt;&lt;div class="trend" id="tVis"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="info" id="info"&gt;Selecione um mês para comparar a evolução dos 6 KPIs essenciais.&lt;/div&gt;
+&lt;script&gt;
+var dados={jan:{ctr:2.1,rej:78,tempo:45,conv:1.2,ret:22,vis:8500},fev:{ctr:3.8,rej:62,tempo:70,conv:1.9,ret:28,vis:9600},mar:{ctr:5.2,rej:45,tempo:125,conv:2.8,ret:35,vis:11200}};function fmtTempo(s){if(s&lt;60)return s+"s";return Math.floor(s/60)+"m"+(s%60)+"s";}function set(id,v){document.getElementById(id).textContent=v;}function trend(id,t){var el=document.getElementById(id);el.textContent=t;el.className="trend "+(t.indexOf("↑")===0?"sobe":"desce");}function atualizar(m){var d=dados[m];var p=dados[m==="mar"?"fev":m==="fev"?"jan":null];set("kCTR",d.ctr+"%");set("kRej",d.rej+"%");set("kTempo",fmtTempo(d.tempo));set("kConv",d.conv+"%");set("kRet",d.ret+"%");set("kVis",d.vis.toLocaleString("pt-BR"));if(p){trend("tCTR",(d.ctr&gt;=p.ctr?"↑ ":"↓ ")+(d.ctr-p.ctr).toFixed(1)+" p.p.");trend("tRej",(d.rej&lt;=p.rej?"↑ melhora  ":"↓ piora  ")+(d.rej-p.rej).toFixed(0)+" p.p.");trend("tTempo",(d.tempo&gt;=p.tempo?"↑ ":"↓ ")+(d.tempo-p.tempo)+"s");trend("tConv",(d.conv&gt;=p.conv?"↑ ":"↓ ")+(d.conv-p.conv).toFixed(1)+" p.p.");trend("tRet",(d.ret&gt;=p.ret?"↑ ":"↓ ")+(d.ret-p.ret).toFixed(0)+" p.p.");trend("tVis",(d.vis&gt;=p.vis?"↑ ":"↓ ")+(d.vis-p.vis).toLocaleString("pt-BR"));}else{document.querySelectorAll(".trend").forEach(function(t){t.textContent="";t.className="trend";});}document.getElementById("info").innerHTML="&lt;strong&gt;"+m.toUpperCase()+"&lt;/strong&gt; — CTR "+d.ctr+"%, rejeição "+d.rej+"%, tempo "+fmtTempo(d.tempo)+". "+(m==="mar"?"✅ Otimização consolidada: todos os KPIs evoluíram.":m==="fev"?"📊 Título e meta reescritos; rejeição caiu, engajamento subiu.":"📉 Baseline: antes de qualquer otimização.");}document.querySelectorAll(".mes").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".mes").forEach(function(x){x.classList.remove("ativo");});b.classList.add("ativo");atualizar(b.dataset.m);});});atualizar("jan");
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      </div>
+      <div class="preview-frame" id="frame-lab02"><iframe title="Preview LAB 02"></iframe></div>
+      <div class="conceitos">
+        <h4>📘 Conceitos Demonstrados</h4>
+        <ul>
+          <li>Cobre 6 das 16 métricas da apostila: <strong>CTR, Rejeição, Tempo na Página, Conversão, Retenção e Visualizações</strong>.</li>
+          <li>A tendência (↑/↓) permite comparar meses e diagnosticar se a evolução é real ou é flutuação.</li>
+          <li>CTR e tempo sobem; rejeição cai — todos os indicadores apontam na mesma direção: otimização funcionou.</li>
+        </ul>
+        <div class="observar">
+          <h5>🔍 O que Observar no Preview</h5>
+          <ul>
+            <li>Clique entre os meses: em fevereiro e março aparecem as setas de tendência em cada KPI.</li>
+            <li>Note a queda da rejeição (78 → 62 → 45) acompanhada pela subida do tempo (45s → 70s → 2m5s).</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- LAB 03 — FUNIL DE CONVERSÃO -->
+    <article class="lab" id="lab03" data-categoria="funil metricas">
+      <div class="lab-head">
+        <span class="lab-num">LAB 03</span>
+        <h2>Funil de conversão — da visita à compra</h2>
+        <span class="categoria">Funil • Métricas</span>
+      </div>
+      <p class="desc">Simulador do funil clássico: visita → visualização de produto → carrinho → compra. Mostra em cada etapa as taxas parciais e onde está o maior gargalo.</p>
+      <div class="lab-actions">
+        <button type="button" onclick="togglePreview('lab03')">🧪 Preview</button>
+        <button type="button" onclick="mostrarCodigo('lab03')">📄 Ver Código</button>
+        <button type="button" onclick="copiarLab('lab03')">📋 Copiar</button>
+        <button type="button" onclick="abrirOneCompiler('lab03')">▶️ OneCompiler</button>
+        <button type="button" onclick="baixarLab('lab03')">⬇️ Baixar</button>
+      </div>
+      <div class="code-box" id="code-lab03">
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Funil de conversão — da visita à compra&lt;/title&gt;
+  &lt;style&gt;
+body{font-family:Segoe UI,sans-serif;padding:20px;background:#f8fafc;color:#0f172a;max-width:800px;margin:0 auto}h2{font-size:1.1rem;color:#7c3aed;margin-bottom:14px}label{display:block;font-size:.82rem;font-weight:700;margin-top:10px;margin-bottom:4px}input{width:100%;padding:8px 12px;border:1px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:.85rem}.funil{display:flex;flex-direction:column;gap:6px;margin-top:14px}.etapa{cursor:pointer;position:relative}.barra{color:#fff;padding:12px 16px;border-radius:6px;font-weight:700;font-size:.82rem;display:flex;justify-content:space-between;align-items:center}.taxa{background:rgba(0,0,0,.25);padding:2px 8px;border-radius:4px;font-size:.72rem}.gargalo{background:#fef2f2;border-left:4px solid #dc2626;padding:10px 14px;border-radius:6px;font-size:.82rem;color:#991b1b;margin-top:12px;line-height:1.5}.info{background:#f5f3ff;border-left:4px solid #7c3aed;padding:12px 16px;border-radius:6px;font-size:.82rem;color:#5b21b6;line-height:1.6;margin-top:10px}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;🛒 Funil de conversão interativo&lt;/h2&gt;
+&lt;label&gt;Visitas totais na loja:&lt;/label&gt;&lt;input type="number" id="inVis" value="10000"&gt;
+&lt;label&gt;Visualizam algum produto:&lt;/label&gt;&lt;input type="number" id="inProd" value="3500"&gt;
+&lt;label&gt;Adicionam ao carrinho:&lt;/label&gt;&lt;input type="number" id="inCar" value="1500"&gt;
+&lt;label&gt;Concluem a compra:&lt;/label&gt;&lt;input type="number" id="inComp" value="500"&gt;
+&lt;div class="funil" id="funil"&gt;&lt;/div&gt;
+&lt;div class="gargalo" id="gargalo"&gt;&lt;/div&gt;
+&lt;div class="info" id="info"&gt;&lt;/div&gt;
+&lt;script&gt;
+function atualizar(){var v=parseFloat(document.getElementById("inVis").value)||0;var p=parseFloat(document.getElementById("inProd").value)||0;var c=parseFloat(document.getElementById("inCar").value)||0;var co=parseFloat(document.getElementById("inComp").value)||0;if(v===0)return;var etapas=[{n:"1. Visita",val:v,cor:"#7c3aed"},{n:"2. Produto",val:p,cor:"#a855f7"},{n:"3. Carrinho",val:c,cor:"#c026d3"},{n:"4. Compra",val:co,cor:"#be185d"}];var html="";etapas.forEach(function(e,i){var pct=Math.max((e.val/v)*100,6);var taxa=i===0?"100%":((e.val/etapas[i-1].val)*100).toFixed(1)+"%";html+="&lt;div class=\"etapa\"&gt;&lt;div class=\"barra\" style=\"width:"+pct+"%;background:"+e.cor+"\"&gt;&lt;span&gt;"+e.n+" • "+e.val.toLocaleString("pt-BR")+"&lt;/span&gt;&lt;span class=\"taxa\"&gt;"+taxa+"&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;";});document.getElementById("funil").innerHTML=html;var taxas=[(p/v*100),(c/p*100),(co/c*100)];var menor=taxas[0];var idx=0;for(var i=1;i&lt;3;i++){if(taxas[i]&lt;menor){menor=taxas[i];idx=i;}}var nomes=["visita → produto","produto → carrinho","carrinho → compra"];document.getElementById("gargalo").innerHTML="&lt;strong&gt;🚨 Maior gargalo:&lt;/strong&gt; "+nomes[idx]+" com apenas "+menor.toFixed(1)+"% de avanço. É onde a otimização tem maior impacto.";var convFinal=(co/v*100).toFixed(2);document.getElementById("info").innerHTML="&lt;strong&gt;Taxa de conversão final:&lt;/strong&gt; "+convFinal+"%. Meta típica de e-commerce saudável: 2% ou mais. "+(convFinal&lt;2?"❌ Abaixo da meta — revisar checkout e prova social.":"✅ Dentro do esperado.");}["inVis","inProd","inCar","inComp"].forEach(function(id){document.getElementById(id).addEventListener("input",atualizar);});atualizar();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      </div>
+      <div class="preview-frame" id="frame-lab03"><iframe title="Preview LAB 03"></iframe></div>
+      <div class="conceitos">
+        <h4>📘 Conceitos Demonstrados</h4>
+        <ul>
+          <li>O funil mostra onde os visitantes abandonam: <strong>visita → produto → carrinho → compra</strong>.</li>
+          <li>O maior gargalo é onde a <strong>otimização rende mais</strong> — 2/3 abandonam no carrinho no exemplo padrão.</li>
+          <li>Taxa de conversão final saudável: 2% ou mais em e-commerce.</li>
+        </ul>
+        <div class="observar">
+          <h5>🔍 O que Observar no Preview</h5>
+          <ul>
+            <li>Altere o número de compras para 200 e veja o gargalo mudar e a taxa final cair.</li>
+            <li>Aumente a etapa produto: se 80% já caem na primeira etapa, o problema é aquisição — não checkout.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- LAB 04 — SIMULADOR A/B TESTING -->
+    <article class="lab" id="lab04" data-categoria="metricas funil">
+      <div class="lab-head">
+        <span class="lab-num">LAB 04</span>
+        <h2>Simulador de A/B Testing</h2>
+        <span class="categoria">A/B Testing</span>
+      </div>
+      <p class="desc">Compare duas versões lado a lado. Avalia CTR e significância estatística aproximada e mostra a decisão correta.</p>
+      <div class="lab-actions">
+        <button type="button" onclick="togglePreview('lab04')">🧪 Preview</button>
+        <button type="button" onclick="mostrarCodigo('lab04')">📄 Ver Código</button>
+        <button type="button" onclick="copiarLab('lab04')">📋 Copiar</button>
+        <button type="button" onclick="abrirOneCompiler('lab04')">▶️ OneCompiler</button>
+        <button type="button" onclick="baixarLab('lab04')">⬇️ Baixar</button>
+      </div>
+      <div class="code-box" id="code-lab04">
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Simulador de A/B Testing&lt;/title&gt;
+  &lt;style&gt;
+body{font-family:Segoe UI,sans-serif;padding:20px;background:#f8fafc;color:#0f172a;max-width:800px;margin:0 auto}h2{font-size:1.1rem;color:#7c3aed;margin-bottom:14px}h3{font-size:.9rem;margin:14px 0 8px;color:#0f172a}.duas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px}.col{background:#fff;border:2px solid #cbd5e1;border-radius:10px;padding:14px}.col.A{border-top:4px solid #64748b}.col.B{border-top:4px solid #7c3aed}label{display:block;font-size:.8rem;font-weight:700;margin-top:8px;margin-bottom:3px;color:#475569}input{width:100%;padding:7px 12px;border:1px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:.85rem}.ctr{font-size:1.5rem;font-weight:900;color:#6b21a8;text-align:center;margin-bottom:6px;display:block}.res{background:#0f172a;border-radius:10px;padding:14px;color:#e2e8f0;font-size:.85rem;line-height:1.7;margin-top:10px}.res strong{color:#fff}.res .vitoria{color:#6ee7b7;font-size:1.15rem;font-weight:800;display:block;margin-bottom:6px}.res .alerta{color:#fca5a5;display:block;margin-top:6px}.res .obs{color:#cbd5e1;display:block;margin-top:6px;font-size:.78rem}@media(max-width:640px){.duas{grid-template-columns:1fr}}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;🅰️🅱️ Simulador de A/B Testing&lt;/h2&gt;
+&lt;div class="duas"&gt;&lt;div class="col A"&gt;&lt;h3 style="margin-top:0"&gt;Versão A&lt;/h3&gt;&lt;span class="ctr" id="ctrA"&gt;—&lt;/span&gt;&lt;label&gt;Visitas:&lt;/label&gt;&lt;input type="number" id="inVA" value="1000"&gt;&lt;label&gt;Cliques:&lt;/label&gt;&lt;input type="number" id="inCLA" value="40"&gt;&lt;/div&gt;&lt;div class="col B"&gt;&lt;h3 style="margin-top:0"&gt;Versão B&lt;/h3&gt;&lt;span class="ctr" id="ctrB"&gt;—&lt;/span&gt;&lt;label&gt;Visitas:&lt;/label&gt;&lt;input type="number" id="inVB" value="1000"&gt;&lt;label&gt;Cliques:&lt;/label&gt;&lt;input type="number" id="inCLB" value="65"&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="res" id="res"&gt;Ajuste os números para comparar.&lt;/div&gt;
+&lt;script&gt;
+function calc(){var va=parseFloat(document.getElementById("inVA").value)||0;var ca=parseFloat(document.getElementById("inCLA").value)||0;var vb=parseFloat(document.getElementById("inVB").value)||0;var cb=parseFloat(document.getElementById("inCLB").value)||0;if(va===0||vb===0)return;var cA=(ca/va*100);var cB=(cb/vb*100);document.getElementById("ctrA").textContent=cA.toFixed(2)+"%";document.getElementById("ctrB").textContent=cB.toFixed(2)+"%";var diff=Math.abs(cA-cB);var relativo=Math.max(cA,cB)/Math.min(cA,cB);var maior=cA&gt;cB?"A":"B";var menor=cA&gt;cB?"B":"A";var r="";if(va&lt;100||vb&lt;100){r+="&lt;span class=\"alerta\"&gt;⚠️ Amostra pequena. Ideal: 1.000+ visitas por versão para resultado confiável.&lt;/span&gt;";}if(relativo&lt;1.15){r+="&lt;span class=\"alerta\"&gt;⚠️ Diferença muito pequena entre as versões ("+diff.toFixed(2)+" p.p.). Provável ruído estatístico — não conclua ainda.&lt;/span&gt;";}else{r+="&lt;span class=\"vitoria\"&gt;🏆 Versão "+maior+" vence com "+Math.max(cA,cB).toFixed(2)+"% vs "+Math.min(cA,cB).toFixed(2)+"%&lt;/span&gt;Diferença de "+diff.toFixed(2)+" p.p. ("+((relativo-1)*100).toFixed(0)+"% a mais em CTR). Sinal claro de que a mudança funciona.&lt;/div&gt;";}r+="&lt;span class=\"obs\"&gt;💡 Lembrete: hipótese clara, uma variável por vez e amostra suficiente antes de concluir.&lt;/span&gt;";document.getElementById("res").innerHTML=r;}["inVA","inCLA","inVB","inCLB"].forEach(function(id){document.getElementById(id).addEventListener("input",calc);});calc();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      </div>
+      <div class="preview-frame" id="frame-lab04"><iframe title="Preview LAB 04"></iframe></div>
+      <div class="conceitos">
+        <h4>📘 Conceitos Demonstrados</h4>
+        <ul>
+          <li><strong>Hipótese clara</strong> e uma variável por teste são exigências da apostila.</li>
+          <li><strong>Amostra suficiente:</strong> o lab avisa quando as visitas são pocuo — o resultado pode ser ruído.</li>
+          <li>Diferença relativa pequena (menos de ~15%) entre versões costuma não ser significativa.</li>
+        </ul>
+        <div class="observar">
+          <h5>🔍 O que Observar no Preview</h5>
+          <ul>
+            <li>Padrão: A 4% vs B 6,5% — vence B com 62,5% a mais de CTR.</li>
+            <li>Reduza B para 45 cliques: as versões praticamente empatam e o lab avisa que é ruído.</li>
+            <li>Diminua visitas para 50: alerta de amostra pequena.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- LAB 05 — CALCULADORA DE ROI -->
+    <article class="lab" id="lab05" data-categoria="roi">
+      <div class="lab-head">
+        <span class="lab-num laranja">LAB 05</span>
+        <h2>Calculadora de ROI</h2>
+        <span class="categoria">ROI</span>
+      </div>
+      <p class="desc">Calcula ROI com base em custo e receita, mostra o múltiplo de retorno e um diagnóstico rápido conforme a faixa.</p>
+      <div class="lab-actions">
+        <button type="button" onclick="togglePreview('lab05')">🧪 Preview</button>
+        <button type="button" onclick="mostrarCodigo('lab05')">📄 Ver Código</button>
+        <button type="button" onclick="copiarLab('lab05')">📋 Copiar</button>
+        <button type="button" onclick="abrirOneCompiler('lab05')">▶️ OneCompiler</button>
+        <button type="button" onclick="baixarLab('lab05')">⬇️ Baixar</button>
+      </div>
+      <div class="code-box" id="code-lab05">
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Calculadora de ROI&lt;/title&gt;
+  &lt;style&gt;
+body{font-family:Segoe UI,sans-serif;padding:20px;background:#f8fafc;color:#0f172a;max-width:740px;margin:0 auto}h2{font-size:1.1rem;color:#7c3aed;margin-bottom:14px}label{display:block;font-size:.82rem;font-weight:700;margin-top:10px;margin-bottom:4px;color:#475569}input{width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:.88rem}.res{background:#0f172a;border-radius:10px;padding:16px;color:#e2e8f0;font-size:.88rem;line-height:1.8;margin-top:14px}.res strong{color:#fff}.formula{background:#1e293b;color:#a855f7;padding:8px 12px;border-radius:6px;font-family:monospace;font-size:.82rem;margin:8px 0;text-align:center}.destaque{font-size:2rem;font-weight:900;display:block;margin:6px 0}.vitoria{color:#6ee7b7}.neutro{color:#fcd34d}.negativo{color:#fca5a5}.interpretacao{background:#f5f3ff;border-left:4px solid #7c3aed;border-radius:6px;padding:12px 16px;font-size:.82rem;color:#5b21b6;margin-top:12px;line-height:1.6}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;💰 Calculadora de ROI de campanha&lt;/h2&gt;
+&lt;label&gt;Custo total da campanha (R$):&lt;/label&gt;&lt;input type="number" id="inCusto" value="5000" step="100"&gt;
+&lt;label&gt;Receita atribuída (R$):&lt;/label&gt;&lt;input type="number" id="inRec" value="20000" step="100"&gt;
+&lt;div class="res" id="res"&gt;&lt;/div&gt;
+&lt;div class="interpretacao"&gt;&lt;strong&gt;Fórmula:&lt;/strong&gt; ROI = (Receita − Custo) ÷ Custo × 100. Considera apenas o retorno financeiro direto; a apostila lembra que impactos intangíveis (marca, fidelização) também contam.&lt;/div&gt;
+&lt;script&gt;
+function calc(){var c=parseFloat(document.getElementById("inCusto").value)||0;var r=parseFloat(document.getElementById("inRec").value)||0;if(c===0)return;var roi=((r-c)/c*100);var mult=r/c;var html="&lt;div class=\"formula\"&gt;("+r.toLocaleString("pt-BR")+" − "+c.toLocaleString("pt-BR")+") ÷ "+c.toLocaleString("pt-BR")+" × 100&lt;/div&gt;";html+="&lt;strong&gt;ROI:&lt;/strong&gt;&lt;span class=\"destaque "+(roi&gt;=100?"vitoria":roi&gt;=0?"neutro":"negativo")+"\"&gt;"+roi.toFixed(1)+"%&lt;/span&gt;";html+="&lt;strong&gt;Múltiplo de retorno:&lt;/strong&gt; cada R$ 1 investido retornou R$ "+mult.toFixed(2)+" em receita.&lt;br&gt;";html+="&lt;strong&gt;Lucro líquido da campanha:&lt;/strong&gt; R$ "+(r-c).toLocaleString("pt-BR")+"&lt;br&gt;";var diag="";if(roi&gt;=200)diag="🏆 Excelente. Cada real retorna muito acima do investido — replicar em outras campanhas.";else if(roi&gt;=100)diag="✅ Bom resultado. Retorno acima de 1x do custo — campanha saudável.";else if(roi&gt;=0)diag="⚠️ ROI positivo, mas baixo. Reavaliar canais, oferta e público-alvo.";else diag="❌ Prejuízo. Revisar toda a estratégia: mensagem, canal, público e custo por lead.";html+="&lt;strong&gt;Diagnóstico:&lt;/strong&gt; "+diag;document.getElementById("res").innerHTML=html;}["inCusto","inRec"].forEach(function(id){document.getElementById(id).addEventListener("input",calc);});calc();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      </div>
+      <div class="preview-frame" id="frame-lab05"><iframe title="Preview LAB 05"></iframe></div>
+      <div class="conceitos">
+        <h4>📘 Conceitos Demonstrados</h4>
+        <ul>
+          <li>ROI = <strong>(Receita − Custo) ÷ Custo × 100</strong>. Exemplo padrão: (20.000 − 5.000) ÷ 5.000 × 100 = <strong>300%</strong>.</li>
+          <li>Múltiplo de retorno (Receita ÷ Custo) traduz o ROI para linguagem simples: "cada real retornou X".</li>
+          <li>A apostila lembra que ROI considera também impactos intangíveis que não viram receita direta.</li>
+        </ul>
+        <div class="observar">
+          <h5>🔍 O que Observar no Preview</h5>
+          <ul>
+            <li>Confira o exemplo padrão: 300% de ROI e 4× de múltiplo.</li>
+            <li>Reduza a receita para R$ 3.000: ROI vira prejuízo e o diagnóstico muda.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- LAB 06 — RELATÓRIO MENSAL -->
+    <article class="lab" id="lab06" data-categoria="metricas">
+      <div class="lab-head">
+        <span class="lab-num">LAB 06</span>
+        <h2>Gerador de relatório mensal</h2>
+        <span class="categoria">Interpretação de dados</span>
+      </div>
+      <p class="desc">Preencha os KPIs do mês e receba um relatório textual pronto para copiar. Ideal para praticar interpretação de dados e comunicação executiva.</p>
+      <div class="lab-actions">
+        <button type="button" onclick="togglePreview('lab06')">🧪 Preview</button>
+        <button type="button" onclick="mostrarCodigo('lab06')">📄 Ver Código</button>
+        <button type="button" onclick="copiarLab('lab06')">📋 Copiar</button>
+        <button type="button" onclick="abrirOneCompiler('lab06')">▶️ OneCompiler</button>
+        <button type="button" onclick="baixarLab('lab06')">⬇️ Baixar</button>
+      </div>
+      <div class="code-box" id="code-lab06">
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Gerador de relatório mensal&lt;/title&gt;
+  &lt;style&gt;
+body{font-family:Segoe UI,sans-serif;padding:20px;background:#f8fafc;color:#0f172a;max-width:780px;margin:0 auto}h2{font-size:1.1rem;color:#7c3aed;margin-bottom:14px}label{display:block;font-size:.8rem;font-weight:700;margin-top:8px;margin-bottom:3px;color:#475569}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}input{width:100%;padding:7px 12px;border:1px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:.85rem}button{background:#7c3aed;color:#fff;border:none;padding:10px 20px;border-radius:6px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.85rem;margin-top:12px}textarea{width:100%;min-height:220px;padding:12px;border:1px solid #cbd5e1;border-radius:6px;font-family:monospace;font-size:.78rem;margin-top:12px;background:#fff;line-height:1.6}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;📊 Gerador de relatório mensal de conteúdo&lt;/h2&gt;
+&lt;div class="grid"&gt;&lt;div&gt;&lt;label&gt;Mês de referência:&lt;/label&gt;&lt;input id="inMes" value="Março/2026"&gt;&lt;label&gt;CTR (%):&lt;/label&gt;&lt;input type="number" id="inCTR" value="5.2" step="0.1"&gt;&lt;label&gt;Taxa de rejeição (%):&lt;/label&gt;&lt;input type="number" id="inRej" value="45" step="1"&gt;&lt;label&gt;Tempo médio na página (s):&lt;/label&gt;&lt;input type="number" id="inTempo" value="125" step="5"&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Taxa de conversão (%):&lt;/label&gt;&lt;input type="number" id="inConv" value="2.8" step="0.1"&gt;&lt;label&gt;Visualizações:&lt;/label&gt;&lt;input type="number" id="inVis" value="11200" step="100"&gt;&lt;label&gt;Receita gerada (R$):&lt;/label&gt;&lt;input type="number" id="inRec" value="28000" step="100"&gt;&lt;label&gt;Investimento (R$):&lt;/label&gt;&lt;input type="number" id="inInv" value="8000" step="100"&gt;&lt;/div&gt;&lt;/div&gt;&lt;button type="button" onclick="gerar()"&gt;Gerar relatório&lt;/button&gt;&lt;textarea id="saida" readonly&gt;&lt;/textarea&gt;
+&lt;script&gt;
+function gerar(){var mes=document.getElementById("inMes").value;var ctr=document.getElementById("inCTR").value;var rej=document.getElementById("inRej").value;var tempo=document.getElementById("inTempo").value;var conv=document.getElementById("inConv").value;var vis=parseFloat(document.getElementById("inVis").value)||0;var rec=parseFloat(document.getElementById("inRec").value)||0;var inv=parseFloat(document.getElementById("inInv").value)||0;var roi=inv&gt;0?((rec-inv)/inv*100).toFixed(1):0;var mm=tempo&lt;60?tempo+"s":Math.floor(tempo/60)+"m"+(tempo%60)+"s";var status="";if(parseFloat(rej)&lt;50)status+="rejeição sob controle. ";if(parseFloat(ctr)&gt;3)status+="CTR acima da média. ";if(parseFloat(conv)&gt;2)status+="conversão saudável. ";if(parseFloat(roi)&gt;=100)status+="ROI positivo. ";if(!status)status="existem pontos de atenção em métricas-chave.";var txt="RELATÓRIO MENSAL DE CONTEÚDO\n";txt+="Referência: "+mes+"\n";txt+="Data de geração: "+new Date().toLocaleString("pt-BR")+"\n";txt+="\n====================================================\n";txt+="1. RESUMO EXECUTIVO\n";txt+="====================================================\n";txt+="No período de "+mes+", foram registradas "+vis.toLocaleString("pt-BR")+" visualizações. ";txt+="CTR de "+ctr+"%, taxa de rejeição de "+rej+"%, tempo médio de "+mm+" e taxa de conversão de "+conv+"%.\n";txt+="Status geral: "+status+"\n";txt+="\n====================================================\n";txt+="2. RESULTADO FINANCEIRO\n";txt+="====================================================\n";txt+="Receita atribuída: R$ "+rec.toLocaleString("pt-BR")+"\n";txt+="Investimento: R$ "+inv.toLocaleString("pt-BR")+"\n";txt+="ROI: "+roi+"%\n";txt+="Múltiplo de retorno: "+((rec/Math.max(inv,1)).toFixed(2))+"x\n";txt+="\n====================================================\n";txt+="3. OBSERVAÇÕES E PRÓXIMOS PASSOS\n";txt+="====================================================\n";if(parseFloat(rej)&gt;60)txt+="- Taxa de rejeição elevada: revisar alinhamento entre título e conteúdo.\n";if(parseFloat(ctr)&lt;2)txt+="- CTR baixo: testar variações de título e descrição (A/B testing).\n";if(parseFloat(conv)&lt;1.5)txt+="- Conversão baixa: analisar funil e otimizar checkout/CTA.\n";if(parseFloat(roi)&lt;0)txt+="- ROI negativo: reavaliar canais, oferta e custo por lead.\n";if(!txt.includes("- "))txt+="- Manter estratégia atual, todos os indicadores dentro do esperado.\n";txt+="\n====================================================\n";txt+="Relatório gerado pelo Lab 06 — Tema 07";document.getElementById("saida").value=txt;}gerar();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      </div>
+      <div class="preview-frame" id="frame-lab06"><iframe title="Preview LAB 06"></iframe></div>
+      <div class="conceitos">
+        <h4>📘 Conceitos Demonstrados</h4>
+        <ul>
+          <li>Pratica <strong>interpretação de dados</strong> — a apostila exige ir além de relatar números e transformar dados em insights acionáveis.</li>
+          <li>O relatório conecta KPIs a recomendações: rejeição alta sugere revisar título; conversão baixa sugere otimizar funil.</li>
+          <li>Comunicação executiva: <strong>resumo, resultado financeiro, próximos passos</strong> — o formato que liderança consome.</li>
+        </ul>
+        <div class="observar">
+          <h5>🔍 O que Observar no Preview</h5>
+          <ul>
+            <li>Preencha com os dados padrão e veja o relatório completo.</li>
+            <li>Altere a receita para R$ 3.000 (abaixo do investimento) e veja o ROI virar negativo com alerta.</li>
+            <li>Reduza o CTR para 1,5% e note a sugestão automática de A/B testing.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- LAB 07 — ANÁLISE DE TRÁFEGO -->
+    <article class="lab" id="lab07" data-categoria="metricas">
+      <div class="lab-head">
+        <span class="lab-num rosa">LAB 07</span>
+        <h2>Análise de tráfego por origem</h2>
+        <span class="categoria">Análises avançadas</span>
+      </div>
+      <p class="desc">Distribui visualmente o tráfego por canal (busca orgânica, redes sociais, direto, referências, pago) com cálculo de participação.</p>
+      <div class="lab-actions">
+        <button type="button" onclick="togglePreview('lab07')">🧪 Preview</button>
+        <button type="button" onclick="mostrarCodigo('lab07')">📄 Ver Código</button>
+        <button type="button" onclick="copiarLab('lab07')">📋 Copiar</button>
+        <button type="button" onclick="abrirOneCompiler('lab07')">▶️ OneCompiler</button>
+        <button type="button" onclick="baixarLab('lab07')">⬇️ Baixar</button>
+      </div>
+      <div class="code-box" id="code-lab07">
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Análise de tráfego por origem&lt;/title&gt;
+  &lt;style&gt;
+body{font-family:Segoe UI,sans-serif;padding:20px;background:#f8fafc;color:#0f172a;max-width:780px;margin:0 auto}h2{font-size:1.1rem;color:#7c3aed;margin-bottom:14px}h3{font-size:.88rem;margin:14px 0 6px;color:#0f172a}.linha{display:grid;grid-template-columns:140px 1fr 90px 60px;gap:8px;align-items:center;margin-bottom:8px;font-size:.84rem}.rotulo{font-weight:700;color:#334155}.barra-base{background:#e2e8f0;border-radius:20px;overflow:hidden;height:20px;position:relative}.barra-fill{height:100%;border-radius:20px;transition:width .3s;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;color:#fff;font-size:.7rem;font-weight:700}.num{text-align:right;font-weight:800;color:#6b21a8}.pct{text-align:right;font-weight:700;color:#475569;font-size:.78rem}.insight{background:#f5f3ff;border-left:4px solid #7c3aed;padding:12px 16px;border-radius:6px;font-size:.82rem;color:#5b21b6;margin-top:14px;line-height:1.6}@media(max-width:640px){.linha{grid-template-columns:100px 1fr 70px 50px;font-size:.76rem}}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;🔍 Distribuição de tráfego por canal&lt;/h2&gt;
+&lt;h3&gt;Ajuste os números de cada canal:&lt;/h3&gt;
+&lt;div class="linha"&gt;&lt;span class="rotulo"&gt;Busca orgânica:&lt;/span&gt;&lt;input type="number" id="inOrg" value="5200" style="padding:5px 10px;border:1px solid #cbd5e1;border-radius:5px;font-family:inherit;font-size:.82rem"&gt;&lt;/div&gt;
+&lt;div class="linha"&gt;&lt;span class="rotulo"&gt;Redes sociais:&lt;/span&gt;&lt;input type="number" id="inSoc" value="2800" style="padding:5px 10px;border:1px solid #cbd5e1;border-radius:5px;font-family:inherit;font-size:.82rem"&gt;&lt;/div&gt;
+&lt;div class="linha"&gt;&lt;span class="rotulo"&gt;Direto:&lt;/span&gt;&lt;input type="number" id="inDir" value="1500" style="padding:5px 10px;border:1px solid #cbd5e1;border-radius:5px;font-family:inherit;font-size:.82rem"&gt;&lt;/div&gt;
+&lt;div class="linha"&gt;&lt;span class="rotulo"&gt;Referências:&lt;/span&gt;&lt;input type="number" id="inRef" value="900" style="padding:5px 10px;border:1px solid #cbd5e1;border-radius:5px;font-family:inherit;font-size:.82rem"&gt;&lt;/div&gt;
+&lt;div class="linha"&gt;&lt;span class="rotulo"&gt;Tráfego pago:&lt;/span&gt;&lt;input type="number" id="inPago" value="800" style="padding:5px 10px;border:1px solid #cbd5e1;border-radius:5px;font-family:inherit;font-size:.82rem"&gt;&lt;/div&gt;
+&lt;h3&gt;Visualização:&lt;/h3&gt;
+&lt;div id="barras"&gt;&lt;/div&gt;
+&lt;div class="insight" id="insight"&gt;&lt;/div&gt;
+&lt;script&gt;
+var canais=[{id:"inOrg",nome:"Orgânica",cor:"#7c3aed"},{id:"inSoc",nome:"Redes",cor:"#ec4899"},{id:"inDir",nome:"Direto",cor:"#10b981"},{id:"inRef",nome:"Referências",cor:"#0ea5e9"},{id:"inPago",nome:"Pago",cor:"#ea580c"}];function atualizar(){var vals=canais.map(function(c){return{...c,val:parseFloat(document.getElementById(c.id).value)||0};});var total=vals.reduce(function(a,b){return a+b.val;},0);if(total===0)return;var html="";vals.forEach(function(c){var pct=(c.val/total*100);html+="&lt;div class=\"linha\"&gt;&lt;span class=\"rotulo\"&gt;"+c.nome+"&lt;/span&gt;&lt;div class=\"barra-base\"&gt;&lt;div class=\"barra-fill\" style=\"width:"+pct+"%;background:"+c.cor+"\"&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=\"num\"&gt;"+c.val.toLocaleString("pt-BR")+"&lt;/span&gt;&lt;span class=\"pct\"&gt;"+pct.toFixed(1)+"%&lt;/span&gt;&lt;/div&gt;";});document.getElementById("barras").innerHTML=html;var maxCanal=vals.reduce(function(a,b){return a.val&gt;b.val?a:b;});var minCanal=vals.reduce(function(a,b){return a.val&lt;b.val?a:b;});var org=vals.filter(function(c){return c.id==="inOrg";})[0];var pago=vals.filter(function(c){return c.id==="inPago";})[0];var diag="";if(org.val/total&gt;0.4)diag="✅ Boa saúde de SEO: 40%+ do tráfego vem de busca orgânica — indica autoridade consolidada.";else if(org.val/total&gt;0.2)diag="⚠️ Orgânica entre 20% e 40%: existe espaço para crescer em SEO. Reforçar palavras-chave e conteúdo.";else diag="❌ Orgânica baixa: dependência preocupante de outros canais. Priorizar SEO e conteúdo evergreen.";if(pago.val/total&gt;0.3)diag+=" ⚠️ Pago acima de 30%: dependência alta de mídia paga.";document.getElementById("insight").innerHTML="&lt;strong&gt;Total: &lt;/strong&gt;"+total.toLocaleString("pt-BR")+" visitas. &lt;strong&gt;Maior canal:&lt;/strong&gt; "+maxCanal.nome+". &lt;strong&gt;Menor:&lt;/strong&gt; "+minCanal.nome+".&lt;br&gt;"+diag;}canais.forEach(function(c){document.getElementById(c.id).addEventListener("input",atualizar);});atualizar();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      </div>
+      <div class="preview-frame" id="frame-lab07"><iframe title="Preview LAB 07"></iframe></div>
+      <div class="conceitos">
+        <h4>📘 Conceitos Demonstrados</h4>
+        <ul>
+          <li>Cobre a análise de <strong>tráfego e origens</strong> da apostila: entender quais canais funcionam.</li>
+          <li>Diagnóstico automático: se orgânica &lt; 20%, o negócio depende excessivamente de pago ou redes.</li>
+          <li>Combinado com funil (Lab 03), permite identificar se o problema está na aquisição ou no checkout.</li>
+        </ul>
+        <div class="observar">
+          <h5>🔍 O que Observar no Preview</h5>
+          <ul>
+            <li>Padrão: orgânica domina com 46% — cenário saudável.</li>
+            <li>Zere a orgânica e coloque 5.000 no pago: o insight muda e alerta sobre dependência de mídia paga.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- LAB 08 — WORKSPACE DE TENDÊNCIAS -->
+    <article class="lab" id="lab08" data-categoria="tendencias">
+      <div class="lab-head">
+        <span class="lab-num verde">LAB 08</span>
+        <h2>Workspace de tendências</h2>
+        <span class="categoria">Tendências e Inovação</span>
+      </div>
+      <p class="desc">Painel com as principais tendências de conteúdo digital, com aplicação prática para cada uma. Do clicável ao detalhado, prepara para o mundo real da análise de tendências.</p>
+      <div class="lab-actions">
+        <button type="button" onclick="togglePreview('lab08')">🧪 Preview</button>
+        <button type="button" onclick="mostrarCodigo('lab08')">📄 Ver Código</button>
+        <button type="button" onclick="copiarLab('lab08')">📋 Copiar</button>
+        <button type="button" onclick="abrirOneCompiler('lab08')">▶️ OneCompiler</button>
+        <button type="button" onclick="baixarLab('lab08')">⬇️ Baixar</button>
+      </div>
+      <div class="code-box" id="code-lab08">
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Workspace de tendências&lt;/title&gt;
+  &lt;style&gt;
+body{font-family:Segoe UI,sans-serif;padding:20px;background:#f8fafc;color:#0f172a;max-width:820px;margin:0 auto}h2{font-size:1.1rem;color:#7c3aed;margin-bottom:14px}.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:12px}.card{background:#fff;border:2px solid #cbd5e1;border-top:4px solid #7c3aed;border-radius:10px;padding:14px;cursor:pointer;transition:.2s}.card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(124,58,237,.15)}.card h4{font-size:.85rem;color:#6b21a8;margin-bottom:6px}.card p{font-size:.76rem;color:#475569;line-height:1.4;margin:0}.card .emoji{font-size:1.4rem;margin-bottom:6px;display:block}.detalhe{background:#f5f3ff;border-left:4px solid #7c3aed;padding:14px 16px;border-radius:6px;font-size:.84rem;color:#5b21b6;line-height:1.6}.detalhe strong{color:#0f172a;display:block;margin-bottom:6px;font-size:.86rem}.detalhe ul{padding-left:20px;margin-top:6px}.detalhe li{margin-bottom:3px}.card:nth-child(2){border-top-color:#a855f7}.card:nth-child(3){border-top-color:#ec4899}.card:nth-child(4){border-top-color:#0ea5e9}.card:nth-child(5){border-top-color:#10b981}.card:nth-child(6){border-top-color:#ea580c}.card:nth-child(7){border-top-color:#7c2d12}.card:nth-child(8){border-top-color:#dc2626}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;🚀 Tendências em conteúdo multimídia&lt;/h2&gt;
+&lt;p style="font-size:.85rem;color:#475569;margin-bottom:14px"&gt;Clique em cada tendência para ver a aplicação prática e o que observar.&lt;/p&gt;
+&lt;div class="grade" id="grade"&gt;
+  &lt;div class="card" data-det="&lt;strong&gt;🎥 Vídeo curto vertical&lt;/strong&gt;Formatos de 15-60s para Reels, TikTok, Shorts. Analisar retenção nos primeiros 3s, porque é aí que o público decide ficar ou sair.&lt;ul&gt;&lt;li&gt;Métrica-chave: retenção de vídeo.&lt;/li&gt;&lt;li&gt;Erro comum: começar devagar — o gancho tem que vir de cara.&lt;/li&gt;&lt;/ul&gt;"&gt;&lt;span class="emoji"&gt;🎥&lt;/span&gt;&lt;h4&gt;Vídeo curto vertical&lt;/h4&gt;&lt;p&gt;Formato dominante nas redes&lt;/p&gt;&lt;/div&gt;
+  &lt;div class="card" data-det="&lt;strong&gt;🤖 IA aplicada ao conteúdo&lt;/strong&gt;Uso de IA para gerar rascunhos, resumos, alt text e tradução. A apostila reforça: IA ajuda, mas exige revisão humana — não substitui estratégia nem tom de voz.&lt;ul&gt;&lt;li&gt;Métrica-chave: produtividade (peças por mês).&lt;/li&gt;&lt;li&gt;Erro comum: publicar IA sem revisão e perder autoridade.&lt;/li&gt;&lt;/ul&gt;"&gt;&lt;span class="emoji"&gt;🤖&lt;/span&gt;&lt;h4&gt;IA aplicada&lt;/h4&gt;&lt;p&gt;Automação com revisão humana&lt;/p&gt;&lt;/div&gt;
+  &lt;div class="card" data-det="&lt;strong&gt;🎙️ Áudio e podcast&lt;/strong&gt;Consumo em mobilidade — o público ouve enquanto trabalha ou se desloca. Analisar taxa de conclusão e segmentação por episódio.&lt;ul&gt;&lt;li&gt;Métrica-chave: taxa de conclusão de episódio.&lt;/li&gt;&lt;li&gt;Erro comum: episódios longos sem edição nem gancho.&lt;/li&gt;&lt;/ul&gt;"&gt;&lt;span class="emoji"&gt;🎙️&lt;/span&gt;&lt;h4&gt;Áudio e podcast&lt;/h4&gt;&lt;p&gt;Conteúdo em mobilidade&lt;/p&gt;&lt;/div&gt;
+  &lt;div class="card" data-det="&lt;strong&gt;🔬 Personalização com dados&lt;/strong&gt;Segmentar conteúdo por comportamento e preferência. Cada vez mais, exibir o conteúdo certo para o público certo, sem dispersar.&lt;ul&gt;&lt;li&gt;Métrica-chave: taxa de conversão segmentada.&lt;/li&gt;&lt;li&gt;Erro comum: segmentar demais e não ter amostra suficiente para concluir.&lt;/li&gt;&lt;/ul&gt;"&gt;&lt;span class="emoji"&gt;🔬&lt;/span&gt;&lt;h4&gt;Personalização&lt;/h4&gt;&lt;p&gt;Conteúdo segmentado por comportamento&lt;/p&gt;&lt;/div&gt;
+  &lt;div class="card" data-det="&lt;strong&gt;♻️ Conteúdo evergreen revisitado&lt;/strong&gt;Atualizar conteúdos antigos que continuam gerando tráfego. Uma revisão bem feita rende mais que publicar do zero.&lt;ul&gt;&lt;li&gt;Métrica-chave: tráfego de conteúdos atualizados vs. novos.&lt;/li&gt;&lt;li&gt;Erro comum: focar só em novos e deixar conteúdos antigos decayr.&lt;/li&gt;&lt;/ul&gt;"&gt;&lt;span class="emoji"&gt;♻️&lt;/span&gt;&lt;h4&gt;Evergreen revisitado&lt;/h4&gt;&lt;p&gt;Atualizar em vez de substituir&lt;/p&gt;&lt;/div&gt;
+  &lt;div class="card" data-det="&lt;strong&gt;📱 Mobile first com dados de uso&lt;/strong&gt;A maior parte do tráfego chega por celular. Design e conteúdo precisam ser pensados primeiro para tela pequena. Analisar métricas móveis separadamente.&lt;ul&gt;&lt;li&gt;Métrica-chave: conversão em mobile.&lt;/li&gt;&lt;li&gt;Erro comum: medir só desktop e assumir que o comportamento é o mesmo.&lt;/li&gt;&lt;/ul&gt;"&gt;&lt;span class="emoji"&gt;📱&lt;/span&gt;&lt;h4&gt;Mobile first&lt;/h4&gt;&lt;p&gt;Dados de uso por dispositivo&lt;/p&gt;&lt;/div&gt;
+  &lt;div class="card" data-det="&lt;strong&gt;🎯 Privacidade e cookies&lt;/strong&gt;Com restrições de cookies, medir sem depender de rastreamento individual é o novo padrão. Modelagem de dados e atribuição ganham peso.&lt;ul&gt;&lt;li&gt;Métrica-chave: cobertura de dados após restrições.&lt;/li&gt;&lt;li&gt;Erro comum: ignorar a queda de amostra e concluir com dado enviesado.&lt;/li&gt;&lt;/ul&gt;"&gt;&lt;span class="emoji"&gt;🎯&lt;/span&gt;&lt;h4&gt;Privacidade de dados&lt;/h4&gt;&lt;p&gt;Medir sem depender de cookies&lt;/p&gt;&lt;/div&gt;
+  &lt;div class="card" data-det="&lt;strong&gt;📊 Business Intelligence integrado&lt;/strong&gt;Unir Google Analytics, CRM e dados de mídia em um único painel para decisões mais rápidas. A apostila reforça o papel da interpretação de dados como diferencial competitivo.&lt;ul&gt;&lt;li&gt;Métrica-chave: tempo entre problema e decisão.&lt;/li&gt;&lt;li&gt;Erro comum: dashboards que ninguém usa porque ninguém entende.&lt;/li&gt;&lt;/ul&gt;"&gt;&lt;span class="emoji"&gt;📊&lt;/span&gt;&lt;h4&gt;BI integrado&lt;/h4&gt;&lt;p&gt;Dados cruzados em painel único&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="detalhe" id="detalhe"&gt;&lt;strong&gt;Selecione uma tendência&lt;/strong&gt;Clique em qualquer card acima para ver a aplicação prática e o que observar.&lt;/div&gt;
+&lt;script&gt;
+document.querySelectorAll(".card").forEach(function(c){c.addEventListener("click",function(){document.getElementById("detalhe").innerHTML=c.dataset.det;});});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      </div>
+      <div class="preview-frame" id="frame-lab08"><iframe title="Preview LAB 08"></iframe></div>
+      <div class="conceitos">
+        <h4>📘 Conceitos Demonstrados</h4>
+        <ul>
+          <li>Cobre o pilar de <strong>tendências e inovação</strong> da apostila: pesquisa, adoção de tecnologia, experimentação criativa e flexibilidade estratégica.</li>
+          <li>Cada card conecta tendência, métrica-chave e erro comum — o que separa observação passiva de monitoramento crítico.</li>
+          <li>Insight aplicado: nem toda tendência vale investir; depende do público, canal e estágio do negócio.</li>
+        </ul>
+        <div class="observar">
+          <h5>🔍 O que Observar no Preview</h5>
+          <ul>
+            <li>Clique em cada um dos 8 cards para ver a aplicação prática abaixo.</li>
+            <li>Repare nos erros comuns citados: "começar devagar no vídeo", "ignorar queda de amostra", "dashboards que ninguém usa".</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- CTA FINAL -->
+    <div class="projeto-card">
+      <h2>🚀 Concluiu os Laboratórios?</h2>
+      <p>Volte ao Guia Rápido para revisar qualquer ponto ou avance para o Desafio Gamificado de 20 questões do Tema 07.</p>
+      <div class="botoes">
+        <a href="atividades.html" target="_blank">🎮 Abrir Desafio (20 Questões)</a>
+        <a href="tema07.html" target="_blank" class="sec">📚 Abrir Guia Rápido</a>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div class="toast" id="toast">✅ Copiado!</div>
+
+<script>
+document.querySelectorAll('.filtro-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.filtro-btn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    var filtro = btn.dataset.filtro;
+    document.querySelectorAll('.lab').forEach(function(lab){
+      var cats = (lab.dataset.categoria || '').split(' ');
+      lab.style.display = (filtro === 'todos' || cats.indexOf(filtro) !== -1) ? '' : 'none';
+    });
+  });
+});
+
+function pegarCodigo(labId){
+  var box = document.getElementById('code-' + labId);
+  if(!box) return null;
+  var pre = box.querySelector('pre');
+  if(!pre) return null;
+  return pre.textContent;
+}
+
+function decodificarEntidades(html){
+  var ta = document.createElement('textarea');
+  ta.innerHTML = html;
+  return ta.value;
+}
+
+function mostrarCodigo(labId){
+  var box = document.getElementById('code-' + labId);
+  if(!box) return;
+  box.classList.toggle('show');
+}
+
+function togglePreview(labId){
+  var frame = document.getElementById('frame-' + labId);
+  if(!frame) return;
+  var codigo = pegarCodigo(labId);
+  if(!codigo){ alert('Código do ' + labId + ' não encontrado.'); return; }
+  if(frame.classList.contains('show')){
+    frame.classList.remove('show');
+    return;
+  }
+  var codigoReal = decodificarEntidades(codigo);
+  var iframe = frame.querySelector('iframe');
+  iframe.srcdoc = codigoReal;
+  frame.classList.add('show');
+  frame.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function copiarLab(labId){
+  var codigo = pegarCodigo(labId);
+  if(!codigo){ alert('Código do ' + labId + ' não encontrado.'); return; }
+  var codigoReal = decodificarEntidades(codigo);
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(codigoReal).then(function(){
+      mostrarToast('✅ Código do ' + labId + ' copiado!');
+    }).catch(function(){ fallbackCopy(codigoReal); });
+  } else {
+    fallbackCopy(codigoReal);
+  }
+}
+
+function fallbackCopy(texto){
+  var ta = document.createElement('textarea');
+  ta.value = texto;
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand('copy'); mostrarToast('✅ Código copiado!'); }
+  catch(e){ alert('Selecione o código manualmente.'); }
+  document.body.removeChild(ta);
+}
+
+function abrirOneCompiler(labId){
+  copiarLab(labId);
+  setTimeout(function(){
+    window.open('https://onecompiler.com/html', '_blank');
+  }, 400);
+}
+
+function baixarLab(labId){
+  var codigo = pegarCodigo(labId);
+  if(!codigo){ alert('Código do ' + labId + ' não encontrado.'); return; }
+  var codigoReal = decodificarEntidades(codigo);
+  var blob = new Blob([codigoReal], {type:'text/html;charset=utf-8'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = labId + '.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  mostrarToast('⬇️ Download iniciado: ' + labId + '.html');
+}
+
+function mostrarToast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2500);
+}
+</script>
+</body>
+</html>

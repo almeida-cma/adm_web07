@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 Tema 07 • Análise e Métricas de Conteúdo — Guia Rápido</title>
+<style>
+  :root{
+    --bg:#0b1220; --surface:#151f36; --surface-2:#1c2a44;
+    --primary:#a855f7; --primary-dark:#7c3aed; --accent:#f59e0b;
+    --blue:#38bdf8; --pink:#ec4899; --ok:#10b981; --no:#ef4444;
+    --text:#f8fafc; --text-muted:#cbd5e1; --border:#2a3854;
+    --radius:16px; --trans:all .2s ease;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    background:radial-gradient(circle at 10% 12%,#3b0764 0%,var(--bg) 65%);
+    color:var(--text);min-height:100vh;line-height:1.6;padding:20px 14px 80px;}
+  .container{max-width:900px;margin:0 auto;}
+  .header{background:linear-gradient(135deg,#4c1d95 0%,#7c3aed 45%,#c2410c 100%);
+    border-radius:var(--radius);padding:28px 22px;text-align:center;
+    box-shadow:0 12px 35px rgba(0,0,0,.4);margin-bottom:18px;}
+  .header h1{font-size:clamp(1.3rem,3.5vw,1.7rem);font-weight:900;letter-spacing:-.5px;
+    color:#fff;margin-bottom:6px;}
+  .header h1 span{color:#fef08a;}
+  .header p{color:#f3e8ff;font-size:.9rem;max-width:680px;margin:0 auto;}
+  .header .aviso{margin-top:12px;font-size:.76rem;color:#fef08a;opacity:.9;}
+  .tabs-nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px;scrollbar-width:thin;}
+  .tab-btn{background:var(--surface);color:var(--text-muted);border:1px solid var(--border);
+    padding:9px 14px;border-radius:30px;font-size:.78rem;font-weight:700;
+    cursor:pointer;white-space:nowrap;transition:var(--trans);font-family:inherit;}
+  .tab-btn:hover{color:#fff;background:var(--surface-2);}
+  .tab-btn.active{background:linear-gradient(135deg,#7c3aed,#c2410c);color:#fff;
+    border-color:var(--primary);box-shadow:0 0 12px rgba(168,85,247,.4);}
+  .tab-content{display:none;animation:fade .25s ease;}
+  .tab-content.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+  .card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);
+    padding:22px 20px;margin-bottom:16px;box-shadow:0 8px 22px rgba(0,0,0,.3);}
+  .card h2{font-size:1.15rem;color:#fff;margin-bottom:12px;display:flex;align-items:center;
+    gap:10px;border-left:5px solid var(--primary);padding-left:12px;line-height:1.35;}
+  .card h3{font-size:.92rem;color:var(--blue);margin:16px 0 6px;display:flex;align-items:center;gap:6px;}
+  .card h3:first-of-type{margin-top:0;}
+  .card p{color:var(--text-muted);font-size:.9rem;margin-bottom:8px;}
+  .card p strong{color:#fff;}
+  .card ul{padding-left:20px;color:var(--text-muted);font-size:.88rem;line-height:1.7;margin-bottom:8px;}
+  .card li strong{color:#fff;}
+  .bloco{background:#0f182c;border:1px solid var(--border);border-left:4px solid var(--primary);
+    border-radius:10px;padding:14px 16px;margin:10px 0;}
+  .bloco.oque{border-left-color:var(--primary);}
+  .bloco.porque{border-left-color:var(--accent);}
+  .bloco.exemplo{border-left-color:var(--ok);}
+  .bloco .tag{font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:.5px;
+    display:block;margin-bottom:6px;}
+  .bloco.oque .tag{color:var(--primary);}
+  .bloco.porque .tag{color:var(--accent);}
+  .bloco.exemplo .tag{color:var(--ok);}
+  .bloco p,.bloco ul{font-size:.86rem;color:var(--text-muted);margin-bottom:4px;}
+  .bloco p:last-child,.bloco ul:last-child{margin-bottom:0;}
+  .bloco strong{color:#fff;}
+  .mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:10px 0;}
+  .mini{background:#0f182c;border:1px solid var(--border);border-radius:8px;padding:10px 12px;}
+  .mini strong{font-size:.84rem;color:#fff;display:block;margin-bottom:2px;}
+  .mini small{font-size:.76rem;color:var(--text-muted);line-height:1.4;display:block;}
+  .callout{background:rgba(168,85,247,.1);border-left:4px solid var(--primary);
+    border-radius:8px;padding:10px 14px;font-size:.84rem;color:#f3e8ff;
+    line-height:1.6;margin:10px 0;}
+  .callout strong{color:#fff;}
+  .links-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+  .link-lab{display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,.12);
+    border:1px solid var(--ok);color:#d1fae5;padding:6px 14px;border-radius:20px;
+    font-size:.78rem;font-weight:800;text-decoration:none;transition:var(--trans);}
+  .link-lab:hover{background:rgba(16,185,129,.25);color:#fff;}
+  .footer-card{background:var(--surface);border-radius:var(--radius);padding:20px;
+    margin-top:20px;text-align:center;border:2px solid var(--border);}
+  .footer-card h4{font-size:.9rem;color:#fff;margin-bottom:8px;}
+  .footer-card p{font-size:.82rem;color:var(--text-muted);margin-bottom:12px;}
+  .footer-acoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .footer-card a{display:inline-flex;align-items:center;gap:8px;background:#0f182c;
+    border:1px solid var(--primary);padding:10px 18px;border-radius:10px;
+    color:var(--text);text-decoration:none;font-size:.84rem;font-weight:700;transition:var(--trans);}
+  .footer-card a:hover{background:#3b0764;border-color:#a855f7;}
+  .footer-card a.sec{border-color:var(--ok);}
+  .footer-card a.sec:hover{background:#0d1e1b;border-color:#34d399;}
+  @media (max-width:600px){
+    .card{padding:16px 14px;}
+    .card h2{font-size:1rem;}
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="header">
+    <h1>📚 Tema <span>07</span> • Análise e Métricas</h1>
+    <p>Guia rápido para consulta prática. Cada aba traz o essencial: o que é, por que importa e um exemplo aplicado ao dia a dia.</p>
+    <div class="aviso">⏱️ Leitura completa: ~14 min • Base: apostila oficial Proz • Depois, pratique nos Labs e no Desafio.</div>
+  </header>
+
+  <nav class="tabs-nav">
+    <button class="tab-btn active" data-aba="aba-importancia">🎯 1. Importância</button>
+    <button class="tab-btn" data-aba="aba-smart">📌 2. Objetivos SMART</button>
+    <button class="tab-btn" data-aba="aba-metricas">📈 3. Métricas</button>
+    <button class="tab-btn" data-aba="aba-avancado">🔬 4. Análises Avançadas</button>
+    <button class="tab-btn" data-aba="aba-ferramentas">🧰 5. Ferramentas</button>
+    <button class="tab-btn" data-aba="aba-interpretacao">📊 6. Interpretação e A/B</button>
+    <button class="tab-btn" data-aba="aba-roi">💰 7. ROI</button>
+    <button class="tab-btn" data-aba="aba-desafios">🚀 8. Desafios e Tendências</button>
+  </nav>
+
+  <!-- ABA 1 — IMPORTÂNCIA -->
+  <div id="aba-importancia" class="tab-content active">
+    <section class="card">
+      <h2>🎯 Importância da Análise de Conteúdo</h2>
+      <div class="bloco oque">
+        <span class="tag">O que é</span>
+        <p>A análise de conteúdo é a <strong>avaliação detalhada de dados e métricas</strong> relacionados ao desempenho do conteúdo digital. Permite que as empresas tomem decisões informadas para otimizar estratégias e atingir objetivos.</p>
+      </div>
+      <div class="bloco porque">
+        <span class="tag">Por que importa</span>
+        <div class="mini-grid">
+          <div class="mini"><strong>📏 Medição de desempenho</strong><small>Avaliar se metas e objetivos estão sendo alcançados.</small></div>
+          <div class="mini"><strong>💬 Feedback valioso</strong><small>Insights sobre o que funciona e o que precisa ser ajustado.</small></div>
+          <div class="mini"><strong>🧠 Decisão informada</strong><small>Decisões embasadas em dados, não em intuição.</small></div>
+          <div class="mini"><strong>🔄 Otimização contínua</strong><small>Identificar áreas de melhoria e evoluir a estratégia.</small></div>
+          <div class="mini"><strong>👥 Aprendizado do público</strong><small>Entender preferências e comportamentos.</small></div>
+          <div class="mini"><strong>💰 Avaliação do ROI</strong><small>Justificar os recursos alocados.</small></div>
+          <div class="mini"><strong>📈 Identificação de tendências</strong><small>Estar na vanguarda do mercado.</small></div>
+          <div class="mini"><strong>🌊 Adaptação às mudanças</strong><small>Reagir a mudanças no mercado.</small></div>
+          <div class="mini"><strong>🎯 Alinhamento com objetivos</strong><small>Garantir que a estratégia contribua para o crescimento.</small></div>
+          <div class="mini"><strong>🗣️ Comunicação eficaz</strong><small>Apresentar dados tangíveis aos stakeholders.</small></div>
+        </div>
+      </div>
+      <div class="bloco exemplo">
+        <span class="tag">Exemplo rápido</span>
+        <p>Um blog de tecnologia percebe que artigos com <strong>tutoriais em vídeo</strong> têm 3x mais tempo de página que artigos só em texto. A decisão informada: priorizar formato multimídia no calendário editorial seguinte.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 2 — OBJETIVOS SMART -->
+  <div id="aba-smart" class="tab-content">
+    <section class="card">
+      <h2>📌 Objetivos e Metas — Estrutura SMART</h2>
+      <div class="bloco oque">
+        <span class="tag">O que é</span>
+        <p>São <strong>resultados claros e precisos</strong> que a estratégia de conteúdo pretende alcançar. Objetivos seguem o critério <strong>SMART</strong>:</p>
+        <div class="mini-grid">
+          <div class="mini"><strong>🎯 S — Específico</strong><small>Claro e definido.</small></div>
+          <div class="mini"><strong>📏 M — Mensurável</strong><small>Pode ser medido numericamente.</small></div>
+          <div class="mini"><strong>✅ A — Alcançável</strong><small>Possível com os recursos disponíveis.</small></div>
+          <div class="mini"><strong>🧭 R — Relevante</strong><small>Alinhado aos objetivos do negócio.</small></div>
+          <div class="mini"><strong>⏰ T — Temporal</strong><small>Com prazo definido.</small></div>
+        </div>
+      </div>
+      <div class="bloco porque">
+        <span class="tag">Por que importa</span>
+        <ul>
+          <li><strong>Alinhamento com objetivos de negócio:</strong> o conteúdo contribui diretamente para o sucesso.</li>
+          <li><strong>Metas intermediárias:</strong> etapas menores que levam ao objetivo grande.</li>
+          <li><strong>Segmentação e público:</strong> metas adaptadas por segmento.</li>
+          <li><strong>Apoio ao funil:</strong> metas associadas a cada etapa (conscientização → conversão → fidelização).</li>
+          <li><strong>Flexibilidade:</strong> ajustar metas conforme novos insights chegam.</li>
+          <li><strong>Comunicação interna:</strong> equipe alinhada em direção ao mesmo propósito.</li>
+        </ul>
+      </div>
+      <div class="bloco exemplo">
+        <span class="tag">Exemplo rápido</span>
+        <p><strong>❌ Não-SMART:</strong> "Melhorar nosso conteúdo."<br>
+        <strong>✅ SMART:</strong> "Aumentar tráfego orgânico em 20% nos próximos 6 meses, publicado a partir de 3 artigos semanais sobre SEO local, medido no Google Analytics."</p>
+      </div>
+      <div class="links-row">
+        <a href="lab.html#lab01" class="link-lab">🧪 Lab 01 (Calculadora SMART)</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 3 — MÉTRICAS -->
+  <div id="aba-metricas" class="tab-content">
+    <section class="card">
+      <h2>📈 Principais Métricas de Conteúdo (16 listadas na apostila)</h2>
+      <div class="bloco oque">
+        <span class="tag">O que são</span>
+        <p>Indicadores específicos que ajudam a medir desempenho e impacto das iniciativas de marketing de conteúdo.</p>
+      </div>
+      <div class="bloco porque">
+        <span class="tag">Categorias</span>
+        <div class="mini-grid">
+          <div class="mini"><strong>👁️ Alcance</strong><small>Visualizações, Origem do tráfego</small></div>
+          <div class="mini"><strong>💡 Engajamento</strong><small>Tempo na página, Taxa de rejeição, Compartilhamentos, Comentários, Retenção, Engajamento de vídeo</small></div>
+          <div class="mini"><strong>🎯 Conversão</strong><small>CTR, Taxa de conversão, Taxa de compra e-commerce, Cliques em CTA, Taxa de download</small></div>
+          <div class="mini"><strong>📧 Email</strong><small>Taxa de abertura, Taxa de cliques, Taxa de cancelamento</small></div>
+        </div>
+      </div>
+      <div class="bloco exemplo">
+        <span class="tag">Exemplo rápido</span>
+        <p>Uma newsletter com 1.000 destinatários e 420 aberturas tem <strong>taxa de abertura de 42%</strong>. Se 84 clicam em algum link, a <strong>taxa de cliques é 20%</strong>. Se 8 cancelaram, a <strong>taxa de cancelamento é 0,8%</strong>.</p>
+      </div>
+      <div class="links-row">
+        <a href="lab.html#lab02" class="link-lab">🧪 Lab 02 (Painel de KPIs)</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 4 — ANÁLISES AVANÇADAS -->
+  <div id="aba-avancado" class="tab-content">
+    <section class="card">
+      <h2>🔬 Análises Avançadas de Conteúdo</h2>
+      <div class="bloco oque">
+        <span class="tag">O que são</span>
+        <p>Análises que vão <strong>além das métricas superficiais</strong> e buscam entendimento profundo do comportamento e da experiência do usuário.</p>
+      </div>
+      <div class="bloco porque">
+        <span class="tag">Os 8 tipos citados na apostila</span>
+        <ul>
+          <li><strong>Análise de engajamento:</strong> conexão emocional além das ações.</li>
+          <li><strong>Tráfego e origens:</strong> de onde vêm os visitantes (busca, redes, referências).</li>
+          <li><strong>Palavras-chave e SEO:</strong> desempenho de termos ao longo do tempo e oportunidades.</li>
+          <li><strong>Funil de conversão:</strong> mede cada etapa da jornada, identifica gargalos.</li>
+          <li><strong>Segmentação e demografia:</strong> perfis comportamentais, psicográficos e demográficos.</li>
+          <li><strong>Ferramentas de análise:</strong> plataformas usadas para coletar e organizar dados.</li>
+          <li><strong>Interpretação e insights:</strong> ir além dos números, buscando padrões e tendências.</li>
+          <li><strong>A/B Testing e otimização:</strong> hipóteses sólidas e interpretação correta dos resultados.</li>
+        </ul>
+      </div>
+      <div class="bloco exemplo">
+        <span class="tag">Exemplo rápido</span>
+        <p>Funil de e-commerce: 10.000 visitas → 3.500 viram produto → 1.500 põem no carrinho → 500 compram. A taxa de conversão final é 5%. O grande vazamento está entre <strong>carrinho</strong> e <strong>compra</strong>: 2/3 dos que colocam no carrinho desistem. Otimizar o checkout vale mais que dobradamente investir em tráfego.</p>
+      </div>
+      <div class="links-row">
+        <a href="lab.html#lab03" class="link-lab">🧪 Lab 03 (Funil)</a>
+        <a href="lab.html#lab04" class="link-lab">🧪 Lab 04 (A/B Testing)</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 5 — FERRAMENTAS -->
+  <div id="aba-ferramentas" class="tab-content">
+    <section class="card">
+      <h2>🧰 Ferramentas de Análise de Conteúdo</h2>
+      <div class="bloco oque">
+        <span class="tag">O que são</span>
+        <p>Plataformas que <strong>coletam, organizam e interpretam</strong> dados para dar visão sobre o desempenho do conteúdo.</p>
+      </div>
+      <div class="bloco porque">
+        <span class="tag">Exemplos comuns</span>
+        <div class="mini-grid">
+          <div class="mini"><strong>Google Analytics</strong><small>Tráfego, comportamento e conversões.</small></div>
+          <div class="mini"><strong>Google Search Console</strong><small>Indexação e desempenho nas buscas.</small></div>
+          <div class="mini"><strong>Meta Business Suite</strong><small>Instagram e Facebook: alcance e engajamento.</small></div>
+          <div class="mini"><strong>YouTube Studio</strong><small>Retenção de vídeo e CTR de miniaturas.</small></div>
+          <div class="mini"><strong>SEMrush / Ahrefs</strong><small>SEO, palavras-chave e backlinks.</small></div>
+          <div class="mini"><strong>Mailchimp / RD Station</strong><small>Email marketing: abertura e cliques.</small></div>
+          <div class="mini"><strong>Hotjar / Microsoft Clarity</strong><small>Heatmaps e gravação de sessões.</small></div>
+          <div class="mini"><strong>Google Optimize (legado) / VWO</strong><small>A/B testing de páginas.</small></div>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>Boa prática:</strong> escolher a ferramenta pela pergunta que ela responde, não pela fama. Para KPIs de tráfego, Google Analytics basta. Para otimização contínua, Hotjar mostra o "porquê" por trás dos números.
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 6 — INTERPRETAÇÃO E A/B -->
+  <div id="aba-interpretacao" class="tab-content">
+    <section class="card">
+      <h2>📊 Interpretação de Dados e A/B Testing</h2>
+      <div class="bloco oque">
+        <span class="tag">Interpretação</span>
+        <p>Ir <strong>além de relatar números</strong>: fazer análise qualitativa, buscar padrões e tendências que informem decisões estratégicas.</p>
+      </div>
+      <div class="bloco oque">
+        <span class="tag">A/B Testing</span>
+        <p>Testar <strong>duas versões (A e B)</strong> de uma mesma página, botão ou email para descobrir qual performa melhor. Exige hipótese clara, amostra suficiente e interpretação correta do resultado.</p>
+      </div>
+      <div class="bloco porque">
+        <span class="tag">Como fazer bem</span>
+        <ul>
+          <li><strong>Hipótese explícita:</strong> "se eu mudar o CTA de 'Saiba mais' para 'Baixar guia', a taxa de cliques sobe".</li>
+          <li><strong>Uma variável por vez:</strong> testar cor + texto + posição juntos não diz o que funcionou.</li>
+          <li><strong>Amostra suficiente:</strong> cada variação precisa de volume mínimo para o resultado ser estatisticamente confiável.</li>
+          <li><strong>Significância estatística:</strong> diferença pequena pode ser ruído — interpretar antes de concluir.</li>
+          <li><strong>Não parar cedo:</strong> encerrar o teste quando A está na frente distorce o resultado.</li>
+        </ul>
+      </div>
+      <div class="bloco exemplo">
+        <span class="tag">Exemplo rápido</span>
+        <p>Versão A: 1.000 visitas, 40 cliques (4% CTR). Versão B: 1.000 visitas, 65 cliques (6,5% CTR). Diferença de 62,5% no CTR — sinal claro de que o B funciona melhor, <strong>se o teste rodou tempo suficiente</strong> e a amostra é representativa.</p>
+      </div>
+      <div class="links-row">
+        <a href="lab.html#lab04" class="link-lab">🧪 Lab 04 (Simulador A/B)</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 7 — ROI -->
+  <div id="aba-roi" class="tab-content">
+    <section class="card">
+      <h2>💰 Avaliação do Retorno Sobre o Investimento (ROI)</h2>
+      <div class="bloco oque">
+        <span class="tag">O que é</span>
+        <p>Análise profunda dos <strong>custos e benefícios</strong> da estratégia de conteúdo. Não se limita ao valor monetário: considera impactos intangíveis (conscientização de marca, fidelização).</p>
+        <div class="formula" style="background:#070c16;border:1px solid #334155;border-radius:8px;padding:12px 16px;font-family:monospace;font-size:.84rem;color:#5eead4;margin:10px 0;text-align:center;">
+          ROI = (Receita − Custo) ÷ Custo × 100
+        </div>
+      </div>
+      <div class="bloco porque">
+        <span class="tag">Por que importa</span>
+        <ul>
+          <li><strong>Justificar orçamento:</strong> sem ROI comprovado, marketing de conteúdo é visto como "gasto".</li>
+          <li><strong>Priorizar canais:</strong> descobrir qual formato gera mais retorno por real investido.</li>
+          <li><strong>Negociar com a liderança:</strong> dados tangíveis convencem mais que intuição.</li>
+          <li><strong>Considerar intangíveis:</strong> aumento de autoridade de marca, mesmo que não vire receita direta.</li>
+        </ul>
+      </div>
+      <div class="bloco exemplo">
+        <span class="tag">Exemplo rápido</span>
+        <p>Uma campanha custou R$ 5.000 e gerou R$ 20.000 em vendas atribuídas. ROI = (20.000 − 5.000) / 5.000 × 100 = <strong>300%</strong>. Cada real investido retornou R$ 4 em receita.</p>
+      </div>
+      <div class="links-row">
+        <a href="lab.html#lab05" class="link-lab">🧪 Lab 05 (Calculadora ROI)</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 8 — DESAFIOS E TENDÊNCIAS -->
+  <div id="aba-desafios" class="tab-content">
+    <section class="card">
+      <h2>🚀 Desafios e Estratégias de Melhoria</h2>
+      <div class="bloco oque">
+        <span class="tag">Desafios comuns</span>
+        <ul>
+          <li><strong>Concorrência e saturação:</strong> conteúdo único se destaca em meio ao excesso.</li>
+          <li><strong>Mudanças nos algoritmos de busca:</strong> SEO resiliente e adaptação contínua.</li>
+          <li><strong>Interpretação de métricas:</strong> superar a análise superficial, transformar dados em ação.</li>
+          <li><strong>Manutenção da qualidade:</strong> produção constante sem perder consistência.</li>
+          <li><strong>Engajamento em mudança:</strong> acompanhar preferências do público.</li>
+          <li><strong>Personalização:</strong> atender diferentes segmentos com relevância.</li>
+          <li><strong>Inovação:</strong> experimentar formatos, abordagens e canais.</li>
+          <li><strong>Colaboração multidisciplinar:</strong> alinhar áreas distintas em estratégia única.</li>
+          <li><strong>Crises e feedback negativo:</strong> transformar críticas em aprendizado.</li>
+          <li><strong>Novas tecnologias:</strong> adotar plataformas emergentes sem perder foco.</li>
+        </ul>
+      </div>
+      <div class="bloco porque">
+        <span class="tag">Monitoramento de tendências</span>
+        <p>Buscar entender os <strong>fatores subjacentes</strong> que impulsionam mudanças — não só observar tendências, mas compreender por que ocorrem. Permite adaptação proativa e competitividade.</p>
+      </div>
+      <div class="bloco exemplo">
+        <span class="tag">Exemplo rápido</span>
+        <p>Queda de engajamento no Instagram: em vez de aumentar o volume de posts, investigar (a) mudanças no algoritmo, (b) horário do público, (c) novo formato de vídeo curto. A resposta correta ajusta formato e canal, não intensidade.</p>
+      </div>
+      <div class="links-row">
+        <a href="lab.html#lab06" class="link-lab">🧪 Lab 06 (Relatório Mensal)</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- CTA FINAL -->
+  <div class="footer-card">
+    <h4>🚀 Pronto para praticar e testar?</h4>
+    <p>Você já viu o essencial do Tema 07. Agora faça os laboratórios interativos ou avance para o desafio de 20 questões.</p>
+    <div class="footer-acoes">
+      <a href="atividades.html" target="_blank">🎮 Abrir Desafio (20 Questões)</a>
+      <a href="lab.html" target="_blank" class="sec">💻 Abrir Laboratórios Práticos</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function ativarAba(id){
+  var btn = document.querySelector('.tab-btn[data-aba="' + id + '"]');
+  var alvo = document.getElementById(id);
+  if(!btn || !alvo) return false;
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.querySelectorAll('.tab-content').forEach(function(c){ c.classList.remove('active'); });
+  btn.classList.add('active');
+  alvo.classList.add('active');
+  return true;
+}
+
+function navegarAba(id, atualizarHash){
+  if(!ativarAba(id)) return;
+  if(atualizarHash && history.pushState){ history.pushState({aba:id}, '', '#' + id); }
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.querySelectorAll('.tab-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){ navegarAba(btn.dataset.aba, true); });
+});
+
+window.addEventListener('popstate', function(e){
+  var id = (e.state && e.state.aba) || (window.location.hash ? window.location.hash.substring(1) : 'aba-importancia');
+  ativarAba(id || 'aba-importancia');
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+window.addEventListener('DOMContentLoaded', function(){
+  if(window.location.hash){
+    var id = window.location.hash.substring(1);
+    ativarAba(id);
+    if(history.replaceState){ history.replaceState({aba:id}, '', '#' + id); }
+  } else if(history.replaceState){
+    history.replaceState({aba:'aba-importancia'}, '', '#' + 'aba-importancia');
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prática 01 — Meu conteúdo está dando resultado?</title>
+<style>
+  :root {
+    --verde: #0f9d58;
+    --verde-escuro: #0b7a43;
+    --cinza-borda: #cbd5e1;
+    --texto: #0f172a;
+    --destaque: #fef08a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--texto);
+    background: #fff;
+    line-height: 1.6;
+    padding: 30px 20px 80px;
+  }
+  .container { max-width: 860px; margin: 0 auto; }
+  header { border-bottom: 3px solid var(--verde); padding-bottom: 14px; margin-bottom: 28px; }
+  h1 { font-size: 1.6rem; margin: 0 0 6px; color: var(--verde-escuro); }
+  .tags { display: flex; gap: 8px; font-size: 0.85rem; font-weight: 600; color: #475569; flex-wrap: wrap; }
+  .badge { background: #e2e8f0; padding: 3px 10px; border-radius: 4px; }
+  h2 { font-size: 1.2rem; margin: 32px 0 12px; color: var(--verde-escuro); border-left: 4px solid var(--verde); padding-left: 10px; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.95rem; }
+  th, td { border: 1px solid var(--cinza-borda); padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 600; }
+  .coord { font-family: monospace; font-weight: 700; background: var(--destaque); padding: 2px 6px; border-radius: 3px; }
+  .formula { font-family: monospace; font-weight: 700; color: #b91c1c; background: #fee2e2; padding: 2px 6px; border-radius: 3px; }
+  .card-aviso { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 12px 16px; margin: 16px 0; border-radius: 0 4px 4px 0; }
+  .card-check { background: #f0fdf4; border: 1px solid #86efac; padding: 14px 18px; margin: 18px 0; border-radius: 6px; }
+  .card-check strong { color: var(--verde-escuro); display: block; margin-bottom: 6px; }
+  .card-nota { background: #fefce8; border-left: 4px solid #eab308; padding: 12px 16px; margin: 16px 0; border-radius: 0 4px 4px 0; font-size: 0.93rem; }
+  ol { padding-left: 20px; }
+  li { margin-bottom: 14px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Prática 01 — Meu conteúdo está dando resultado?</h1>
+  <div class="tags">
+    <span class="badge">Iniciante</span>
+    <span class="badge">Google Sheets</span>
+    <span class="badge">50–60 minutos</span>
+  </div>
+</header>
+
+<div class="card-aviso">
+  <strong>Cenário da atividade:</strong> Uma turma criou três publicações para divulgar um evento da escola nas redes sociais. Precisamos descobrir qual publicação teve o melhor desempenho usando fórmulas e gráficos.
+</div>
+
+<h2>1. Estrutura e Digitação Obrigatória</h2>
+<p>Abra o Google Sheets, crie uma planilha em branco e nomeie como <strong>Analise_de_Conteudo</strong>. Digite exatamente nas células abaixo:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Célula</th>
+      <th>Coluna</th>
+      <th>Conteúdo a digitar</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><span class="coord">A1:G1</span></td><td>Cabeçalhos</td><td>Publicação | Visualizações | Curtidas | Compartilhamento | Comentários | Interações | Taxa de interação</td></tr>
+    <tr><td><span class="coord">A2:E2</span></td><td>Vídeo 1</td><td>Vídeo 1 | 1200 | 180 | 45 | 20</td></tr>
+    <tr><td><span class="coord">A3:E3</span></td><td>Imagem 2</td><td>Imagem 2 | 900 | 120 | 15 | 35</td></tr>
+    <tr><td><span class="coord">A4:E4</span></td><td>Vídeo 3</td><td>Vídeo 3 | 1800 | 210 | 80 | 25</td></tr>
+  </tbody>
+</table>
+
+<div class="card-check">
+  <strong>Checkpoint 1 — antes de partir para as fórmulas</strong>
+  <ul>
+    <li>A1 tem "Publicação" e G1 tem "Taxa de interação"?</li>
+    <li>A célula B4 mostra <strong>1800</strong> (e não 180 nem 18000)?</li>
+    <li>As linhas 2, 3 e 4 estão preenchidas de A até E, sem célula vazia no meio?</li>
+  </ul>
+  Se qualquer item falhar, corrija agora. Fórmula não conserta dado em linha errada.
+</div>
+
+<h2>2. Inserindo as Fórmulas</h2>
+<ol>
+  <li>
+    <strong>Coluna Interações (F):</strong> Clique em <span class="coord">F2</span> e digite <span class="formula">=SOMA(C2:E2)</span>. Aperte Enter (resultado esperado: <strong>245</strong>).
+    <br>Para preencher as outras linhas, clique em F2 e arraste o <strong>quadradinho azul</strong> no canto inferior direito da célula até <span class="coord">F4</span>. F3 deve mostrar <strong>170</strong> e F4 deve mostrar <strong>315</strong>.
+  </li>
+  <li>
+    <strong>Coluna Taxa de interação (G):</strong> Clique em <span class="coord">G2</span> e digite <span class="formula">=F2/B2</span>. Aperte Enter. Arraste o quadradinho azul de G2 até <span class="coord">G4</span>.
+    <br><em>Obs.:</em> em algumas contas o Sheets já mostra o resultado em porcentagem sozinho. Se G2 aparecer como 20,42%, pule o passo 3 e vá direto ao passo 4.
+  </li>
+  <li>
+    <strong>Formatação:</strong> selecione <span class="coord">G2:G4</span> e clique no botão <strong>%</strong> da barra de ferramentas.
+  </li>
+  <li>
+    <strong>Garanta as duas casas decimais:</strong> com G2:G4 ainda selecionado, vá em <em>Formatar → Número → Formato de número personalizado</em> e confirme que está com <strong>2 casas decimais</strong>. Em algumas versões o botão % arredonda para 0 casas e mostra "20%" em vez de "20,42%".
+  </li>
+</ol>
+
+<div class="card-check">
+  <strong>Checkpoint 2 — a tabela está calculando certo?</strong>
+  <ul>
+    <li>F2: <strong>245</strong> | G2: <strong>20,42%</strong></li>
+    <li>F3: <strong>170</strong> | G3: <strong>18,89%</strong></li>
+    <li>F4: <strong>315</strong> | G4: <strong>17,50%</strong></li>
+  </ul>
+  Se F2 mostrou 0 ou valor estranho, volte ao Checkpoint 1 — o problema está nos dados, não na fórmula.
+</div>
+
+<div class="card-nota">
+  <strong>Nota para quem for comparar com o gabarito do professor:</strong> o gabarito usa <span class="formula">=SEERRO(F2/B2,0)</span> na coluna G. É a mesma conta, apenas protegida para não mostrar erro se a célula B for apagada. Para a atividade, você deve digitar <span class="formula">=F2/B2</span>, que é a forma que se aprende.
+</div>
+
+<h2>3. Visualização Gráfica</h2>
+<ol>
+  <li>Selecione o intervalo <span class="coord">A1:B4</span> (Publicação e Visualizações).</li>
+  <li>Vá no menu <strong>Inserir &gt; Gráfico</strong>.</li>
+  <li>Defina como <strong>Gráfico de colunas</strong> e ajuste o título para "Visualizações por publicação".</li>
+</ol>
+
+<div class="card-check">
+  <strong>Checkpoint 3 — o gráfico está correto?</strong>
+  <ul>
+    <li>Aparecem três colunas, uma para cada publicação?</li>
+    <li>A coluna do Vídeo 3 é visivelmente a mais alta?</li>
+    <li>O eixo horizontal mostra os nomes (Vídeo 1, Imagem 2, Vídeo 3)?</li>
+  </ul>
+</div>
+
+<h2>4. Desafios Extras</h2>
+<p>Com a tabela pronta, calcule as métricas gerais nas coordenadas indicadas:</p>
+<table>
+  <thead>
+    <tr>
+      <th>Desafio</th>
+      <th>Célula</th>
+      <th>Fórmula</th>
+      <th>Resultado esperado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Média de visualizações</td>
+      <td><span class="coord">B6</span></td>
+      <td><span class="formula">=MÉDIA(B2:B4)</span></td>
+      <td><strong>1300</strong></td>
+    </tr>
+    <tr>
+      <td>Maior visualização</td>
+      <td><span class="coord">B7</span></td>
+      <td><span class="formula">=MÁXIMO(B2:B4)</span></td>
+      <td><strong>1800</strong></td>
+    </tr>
+    <tr>
+      <td>Menor taxa de interação</td>
+      <td><span class="coord">G6</span></td>
+      <td><span class="formula">=MÍNIMO(G2:G4)</span></td>
+      <td><strong>17,50%</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="card-check">
+  <strong>Checkpoint 4 — desafios concluídos?</strong>
+  <ul>
+    <li>B6 mostra <strong>1300</strong>?</li>
+    <li>B7 mostra <strong>1800</strong>?</li>
+    <li>G6 mostra <strong>17,50%</strong>?</li>
+  </ul>
+</div>
+
+<h2>5. Solução de Problemas Rápidos</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Sintoma</th>
+      <th>Causa provável</th>
+      <th>Correção</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>F2 mostra 0 ou valor estranho</td>
+      <td>Dados das colunas C, D ou E em linha errada</td>
+      <td>Conferir o Checkpoint 1</td>
+    </tr>
+    <tr>
+      <td>G2 mostra 2042% ou 2042,17%</td>
+      <td>A fórmula foi digitada com multiplicação por 100</td>
+      <td>Apagar o <span class="formula">*100</span> e deixar apenas <span class="formula">=F2/B2</span></td>
+    </tr>
+    <tr>
+      <td>G2 mostra 20,42 sem o sinal de %</td>
+      <td>Formato de porcentagem não aplicado</td>
+      <td>Selecionar G2:G4 e clicar no botão %</td>
+    </tr>
+    <tr>
+      <td>Aparece #DIV/0!</td>
+      <td>A célula B2 está vazia ou contém zero</td>
+      <td>Conferir a digitação de B2 (deve ser 1200)</td>
+    </tr>
+    <tr>
+      <td>Aparece #ERRO!</td>
+      <td>Intervalo mal digitado: hífen no lugar dos dois-pontos, ponto e vírgula na versão com vírgula, ou texto dentro do intervalo</td>
+      <td>Apagar e digitar novamente <span class="formula">=SOMA(C2:E2)</span>, com dois-pontos entre C2 e E2</td>
+    </tr>
+    <tr>
+      <td>Aparece #NOME?</td>
+      <td>Erro de digitação no nome da função</td>
+      <td>Verificar se escreveu SOMA, MÉDIA, MÁXIMO e MÍNIMO corretamente</td>
+    </tr>
+    <tr>
+      <td>Gráfico em branco</td>
+      <td>O intervalo A1:B4 não foi selecionado antes de inserir</td>
+      <td>Selecionar A1:B4 e Inserir &gt; Gráfico</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>6. Interpretação — a parte mais importante</h2>
+<p>Responda no caderno ou numa célula abaixo da tabela:</p>
+<ol>
+  <li>Qual publicação teve mais visualizações? Qual foi o número?</li>
+  <li>Qual publicação teve a maior taxa de interação? Qual foi o percentual?</li>
+  <li>Se você fosse responsável pelo perfil da escola, qual publicação usaria como referência para a próxima campanha? Justifique em duas ou três frases.</li>
+</ol>
+
+<div class="card-nota">
+  <strong>Pense bem antes de responder a pergunta 3:</strong> a publicação com mais visualizações é sempre a que mais engajou o público? Taxa de interação alta significa que, do total de pessoas que viram, uma proporção maior reagiu. Isso muda a conclusão.
+</div>
+
+<div class="card-check">
+  <strong>Checkpoint 5 — sua entrega está completa?</strong>
+  <ul>
+    <li>A tabela vai de A1 até G4, com todos os cabeçalhos e dados?</li>
+    <li>F2:F4 e G2:G4 estão com fórmulas funcionando (245, 170, 315 e 20,42%, 18,89%, 17,50%)?</li>
+    <li>G2:G4 está formatado como porcentagem com duas casas?</li>
+    <li>O gráfico de colunas tem título e mostra as três publicações?</li>
+    <li>As três perguntas de interpretação estão respondidas por escrito?</li>
+  </ul>
+  Só considere a atividade concluída quando os cinco itens estiverem marcados.
+</div>
+
+</div>
+</body>
+</html>
